@@ -25,3 +25,11 @@ for (const { title, href } of posters) {
     expect(response.headers()['content-type']).toContain('application/pdf');
   });
 }
+
+test('PDFs page lists the Arms Control for AI slide deck', async ({ page }) => {
+  await page.goto('pdfs/');
+  await expect(page.getByRole('link', { name: 'Arms Control for AI (Slides)' })).toHaveAttribute(
+    'href',
+    '/slides/arms-control/arms-control-for-ai.pdf',
+  );
+});
