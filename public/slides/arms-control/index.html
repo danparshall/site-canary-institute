@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arms Control for AI — Canary Institute</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Helvetica+Neue&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: 13.333in 7.5in;
+    margin: 0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --color-dark: #1A2A28;
+    --color-accent: #1A4A44;
+    --color-grey: #363636;
+    --color-light-grey: #436058;
+    --color-muted: #527872;
+    --color-bg: #FAFAF8;
+    --color-border: #e5e5e3;
+    --color-cartouche: #1A4A44;
+
+    --font-heading: 'Cinzel', 'Times New Roman', serif;
+    --font-body: 'Source Serif 4', 'Georgia', 'Times New Roman', serif;
+    --font-ui: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--color-grey);
+    background: #e5e5e3;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    padding: 0.6in 1in;
+    page-break-after: always;
+    page-break-inside: avoid;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-bg);
+    margin: 0.5in auto;
+    box-shadow: 0 4px 24px rgba(26, 42, 40, 0.08);
+  }
+
+  .slide:last-child { page-break-after: auto; }
+
+  .deck-topic {
+    font-family: var(--font-ui);
+    font-size: 13px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: 6px;
+  }
+
+  .cluster-name {
+    font-family: var(--font-heading);
+    font-size: 36px;
+    font-weight: 500;
+    color: var(--color-dark);
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: 28px;
+  }
+
+  .content {
+    flex: 1;
+    overflow: hidden;
+  }
+
+  /* === One-concept layout === */
+  .one-concept {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    height: 100%;
+    padding: 0 1in;
+  }
+
+  .icon-placeholder {
+    width: 140px;
+    height: 140px;
+    border: 2px dashed var(--color-muted);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-muted);
+    font-family: var(--font-ui);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 8px;
+    margin-bottom: 24px;
+    line-height: 1.4;
+    background: rgba(26, 74, 68, 0.02);
+  }
+
+  /* === Real assets (replaces .icon-placeholder / .qr-placeholder) === */
+  .icon-real {
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
+    margin-bottom: 24px;
+  }
+  .title-cover .icon-real { width: 180px; height: 180px; margin-bottom: 36px; }
+  .icon-row .icon-real { width: 120px; height: 120px; margin-bottom: 0; }
+  .closing .qr-real { width: 160px; height: 160px; }
+
+  /* === Figure layout: image left, concept + beats right === */
+  .figure-concept {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: flex-start;
+    gap: 0.45in;
+    height: 100%;
+  }
+  .figure-concept .fig {
+    flex: 0 0 5.9in;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .figure-concept .fig-img {
+    max-width: 5.9in;
+    max-height: 4.3in;
+    object-fit: contain;
+    border-radius: 6px;
+  }
+  .figure-concept .fig-credit {
+    font-family: var(--font-ui);
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    color: var(--color-muted);
+    margin-top: 8px;
+    text-align: center;
+  }
+  .figure-concept .fig-text { flex: 1; min-width: 0; }
+  .figure-concept .concept-title { text-align: left; margin-top: 4px; }
+  .figure-concept .beats { max-width: none; }
+  .figure-concept .beats li { font-size: 18px; margin-bottom: 9px; }
+
+  .icon-row {
+    display: flex;
+    gap: 56px;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .icon-row .icon-placeholder {
+    width: 130px;
+    height: 130px;
+    margin-bottom: 0;
+  }
+  .icon-row .flow-arrow {
+    font-family: var(--font-ui);
+    font-size: 28px;
+    color: var(--color-muted);
+    line-height: 1;
+  }
+
+  .concept-title {
+    font-family: var(--font-heading);
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--color-dark);
+    margin-bottom: 22px;
+    letter-spacing: 0.01em;
+  }
+
+  .beats {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-width: 8.5in;
+  }
+  .beats li {
+    font-family: var(--font-body);
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--color-grey);
+    margin-bottom: 12px;
+    padding-left: 22px;
+    position: relative;
+    text-align: left;
+  }
+  .beats li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.75em;
+    width: 10px;
+    height: 1px;
+    background: var(--color-accent);
+  }
+  .beats li:last-child { margin-bottom: 0; }
+  .one-concept.tight .icon-real { margin-bottom: 12px; }
+  .one-concept.tight .concept-title { margin-bottom: 14px; }
+  .one-concept.tight .beats li { margin-bottom: 7px; }
+  .beats li strong {
+    color: var(--color-dark);
+    font-weight: 600;
+  }
+
+  /* === Title cover (slide 1) === */
+  .title-cover {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    padding: 0 0.5in;
+  }
+  .title-cover .icon-placeholder {
+    width: 180px;
+    height: 180px;
+    margin-bottom: 36px;
+  }
+  .title-cover h1 {
+    font-family: var(--font-heading);
+    font-size: 54px;
+    font-weight: 500;
+    color: var(--color-dark);
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+    margin-bottom: 22px;
+    text-transform: uppercase;
+  }
+  .title-cover .subtitle {
+    font-family: var(--font-body);
+    font-size: 22px;
+    font-style: italic;
+    color: var(--color-light-grey);
+    margin-bottom: 32px;
+    max-width: 10in;
+  }
+  .title-cover .venue {
+    font-family: var(--font-ui);
+    font-size: 13px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  /* === Closing slide (slide 12) === */
+  .closing {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    padding: 0 0.5in;
+  }
+  .closing .soundbite {
+    font-family: var(--font-heading);
+    font-size: 38px;
+    font-weight: 500;
+    color: var(--color-dark);
+    letter-spacing: 0.01em;
+    line-height: 1.25;
+    margin-bottom: 32px;
+    max-width: 11in;
+    text-transform: uppercase;
+  }
+  .closing .contact {
+    font-family: var(--font-ui);
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-top: 16px;
+    margin-bottom: 24px;
+  }
+  .closing .contact a {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+  .closing .qr-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 8px;
+  }
+  .closing .qr-label {
+    font-family: var(--font-ui);
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: 10px;
+  }
+  .closing .qr-placeholder {
+    width: 160px;
+    height: 160px;
+    border: 2px dashed var(--color-muted);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-muted);
+    font-family: var(--font-ui);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1.4;
+    background: rgba(26, 74, 68, 0.02);
+  }
+
+  /* === Areas grid (slide 11) === */
+  .areas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 18px;
+    width: 100%;
+    max-width: 10in;
+    margin: 0 auto 24px auto;
+  }
+  .area-tile {
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-accent);
+    border-radius: 6px;
+    padding: 18px 22px;
+    background: rgba(26, 74, 68, 0.02);
+    text-align: left;
+  }
+  .area-tile .area-title {
+    font-family: var(--font-heading);
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--color-dark);
+    margin-bottom: 6px;
+    letter-spacing: 0.01em;
+  }
+  .area-tile .area-desc {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--color-grey);
+  }
+
+  .project-callout {
+    font-family: var(--font-ui);
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    text-align: center;
+    padding: 10px 0;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: 18px;
+  }
+  .project-callout strong {
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  .punchline {
+    font-family: var(--font-body);
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--color-dark);
+    font-weight: 600;
+    text-align: center;
+    max-width: 10in;
+    margin: 0 auto;
+  }
+
+  /* Footer lockup — bottom-left */
+  .footer-lockup {
+    position: absolute;
+    bottom: 0.5in;
+    left: 0.5in;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .footer-lockup svg {
+    height: 84px;
+    width: auto;
+  }
+  .footer-bird {
+    height: 63px;
+    width: auto;
+    display: block;
+  }
+
+  .corner-qr {
+    position: absolute;
+    bottom: 0.35in;
+    right: 0.5in;
+    width: 1.1in;
+    height: 1.1in;
+    image-rendering: pixelated;
+  }
+  .slide-num {
+    position: absolute;
+    bottom: 0.45in;
+    right: 1.8in;
+    font-family: var(--font-ui);
+    font-size: 15px;
+    letter-spacing: 0.15em;
+    color: var(--color-muted);
+  }
+
+  @media print {
+    body { background: var(--color-bg); }
+    .slide {
+      margin: 0;
+      box-shadow: none;
+      break-after: page;
+      break-inside: avoid;
+    }
+    .slide:last-child { break-after: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1 -->
+<div class="slide">
+  <div class="content">
+    <div class="title-cover">
+      <img src="icons/slide-01-splitter.svg" alt="Optical splitter" class="icon-real">
+      <h1>Arms control<br>for AI</h1>
+      <div class="subtitle">We know how to stop an arms race. We have done it before.</div>
+      <div class="venue">CAISH &middot; Cambridge &middot; November 30, 2026</div>
+    </div>
+  </div>
+
+  <div class="footer-lockup">
+    <img src="icons/canary_X_bird.png" class="footer-bird" alt="Canary mark">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 335" aria-label="Canary Institute">
+      <defs><style>
+        .wm-l { font-family: "Trajan Pro","Cinzel","Times New Roman",serif; font-weight:400; fill:#1A2A28; font-size:88px; }
+        .cl-l { font-family: "Trajan Pro","Cinzel","Times New Roman",serif; font-weight:400; fill:#FFFFFF; font-size:88px; }
+        .tl-l { font-family: "Helvetica Neue","Helvetica","Arial",sans-serif; fill:#527872; font-size:33px; letter-spacing:7px; font-weight:400; }
+      </style></defs>
+      <rect x="113" y="52" width="72" height="162" rx="14" fill="#1A4A44"/>
+      <text x="82" y="122" text-anchor="middle" class="wm-l">C</text>
+      <text x="150" y="122" text-anchor="middle" class="cl-l">A</text>
+      <text x="192" y="122" class="wm-l" letter-spacing="4">NARY</text>
+      <text x="150" y="205" text-anchor="middle" class="cl-l">I</text>
+      <text x="192" y="205" class="wm-l" letter-spacing="4">NSTITUTE</text>
+      <line x1="50" y1="237" x2="650" y2="237" stroke="#1A4A44" stroke-width="3"/>
+      <text x="364" y="277" text-anchor="middle" class="tl-l">FOR AI POLICY</text>
+    </svg>
+  </div>
+<img src="icons/qr-important-problem.png" alt="QR code: canaryinstitute.ai/blog/most-important-problem" class="corner-qr">
+<div class="slide-num">1 / 13</div>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide">
+  <div class="deck-topic">Arms Control for AI</div>
+  <div class="cluster-name">&ldquo;We can&rsquo;t lose the race to China&rdquo;</div>
+
+  <div class="content">
+    <div class="one-concept">
+      <img src="icons/slide-scramble-phases.svg" alt="Escalation" class="icon-real">
+      <div class="concept-title">A race nobody wants to run</div>
+      <ul class="beats">
+        <li>If that refrain is true, AI is the nuclear arms race over again</li>
+        <li>Each side builds as much as it can, as fast as it can, for fear the other will</li>
+        <li>Each side would <em>like</em> to stop; neither dares let the other get ahead</li>
+        <li>And like nuclear, AI is dual-use: the same technology serves good or ill</li>
+        <li><strong>In an AI race, the only winner is the AI.</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-lockup">
+    <img src="icons/canary_X_bird.png" class="footer-bird" alt="Canary mark">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 335" aria-label="Canary Institute">
+      <defs><style>
+        .wm-l { font-family: "Trajan Pro","Cinzel","Times New Roman",serif; font-weight:400; fill:#1A2A28; font-size:88px; }
+        .cl-l { font-family: "Trajan Pro","Cinzel","Times New Roman",serif; font-weight:400; fill:#FFFFFF; font-size:88px; }
+        .tl-l { font-family: "Helvetica Neue","Helvetica","Arial",sans-serif; fill:#527872; font-size:33px; letter-spacing:7px; font-weight:400; }
+      </style></defs>
+      <rect x="113" y="52" width="72" height="162" rx="14" fill="#1A4A44"/>
+      <text x="82" y="122" text-anchor="middle" class="wm-l">C</text>
+      <text x="150" y="122" text-anchor="middle" class="cl-l">A</text>
+      <text x="192" y="122" class="wm-l" letter-spacing="4">NARY</text>
+      <text x="150" y="205" text-anchor="middle" class="cl-l">I</text>
+      <text x="192" y="205" class="wm-l" letter-spacing="4">NSTITUTE</text>
+      <line x1="50" y1="237" x2="650" y2="237" stroke="#1A4A44" stroke-width="3"/>
+      <text x="364" y="277" text-anchor="middle" class="tl-l">FOR AI POLICY</text>
+    </svg>
+  </div>
+<img src="icons/qr-important-problem.png" alt="QR code: canaryinstitute.ai/blog/most-important-problem" class="corner-qr">
+<div class="slide-num">2 / 13</div>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide">
+  <div class="deck-topic">Arms Control for AI</div>
+  <div class="cluster-name">We know how to stop an arms race</div>
+
+  <div class="content">
+    <div class="one-concept">
+      <img src="icons/slide-02-treaty-chip.svg" alt="Treaty document" class="icon-real">
+      <div class="concept-title">We have done it before</div>
+      <ul class="beats">
+        <li>The USA and USSR built enough warheads to destroy each other several times over</li>
+        <li>They stopped, and they never had to trust each other to do it</li>
+        <li>Today the IAEA still checks that civilian nuclear programs are not building bombs</li>
+        <li><strong>Its method has two prongs: completeness and correctness.</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-lockup">
+    <img src="icons/canary_X_bird.png" class="footer-bird" alt="Canary mark">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 335" aria-label="Canary Institute">
+      <defs><style>
+        .wm-l { font-family: "Trajan Pro","Cinzel","Times New Roman",serif; font-weight:400; fill:#1A2A28; font-size:88px; }
+        .cl-l { font-family: "Trajan Pro","Cinzel","Times New Roman",serif; font-weight:400; fill:#FFFFFF; font-size:88px; }
+        .tl-l { font-family: "Helvetica Neue","Helvetica","Arial",sans-serif; fill:#527872; font-size:33px; letter-spacing:7px; font-weight:400; }
+      </style></defs>
+      <rect x="113" y="52" width="72" height="162" rx="14" fill="#1A4A44"/>
+      <text x="82" y="122" text-anchor="middle" class="wm-l">C</text>
+      <text x="150" y="122" text-anchor="middle" class="cl-l">A</text>
+      <text x="192" y="122" class="wm-l" letter-spacing="4">NARY</text>
+      <text x="150" y="205" text-anchor="middle" class="cl-l">I</text>
+      <text x="192" y="205" class="wm-l" letter-spacing="4">NSTITUTE</text>
+      <line x1="50" y1="237" x2="650" y2="237" stroke="#1A4A44" stroke-width="3"/>
+      <text x="364" y="277" text-anchor="middle" class="tl-l">FOR AI POLICY</text>
+    </svg>
+  </div>
+<img src="icons/qr-important-problem.png" alt="QR code: canaryinstitute.ai/blog/most-important-problem" class="corner-qr">
+<div class="slide-num">3 / 13</div>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide">
+  <div class="deck-topic">Arms Control for AI</div>
+  <div class="cluster-name">Complete, and correct</div>
+
+  <div class="content">
+    <div class="areas-grid" style="grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; gap: 28px; margin-top: 10px;">
+      <div class="area-tile" style="padding: 26px 30px;">
+        <div class="area-title" style="font-size: 26px;">Completeness</div>
+        <div class="area-desc" style="font-size: 19px; line-height: 1.55;"><em>Is everything declared?</em><br><br>
+        Nuclear: every kilogram of uranium is on the books.<br>
+        AI: every chip is on the books.<br><br>
+        Then anything found off the books belongs to a cheater.</div>
+      </div>
+      <div class="area-tile" style="padding: 26px 30px;">
+        <div class="area-title" style="font-size: 26px;">Correctness</div>
+        <div class="area-desc" style="font-size: 19px; line-height: 1.55;"><em>Is what was declared being used as agreed?</em><br><br>
+        Nuclear: the uranium is in a reactor, not a bomb.<br>
+        AI: the chips are running in-treaty work.<br><br>
+        Then nobody can cheat in plain sight.</div>
+      </div>
+    </div>
+    <div class="punchline"><strong>A treaty needs both. Either one alone leaves a door open.</strong></div>
+  </div>
+
+  <div class="footer-lockup">
+    <img src="icons/canary_X_bird.png" class="footer-bird" alt="Canary mark">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 335" aria-label="Canary Institute">
+      <defs><style>
+        .wm-l { font-family: "Trajan Pro","Cinzel","Times New Roman",serif; font-weight:400; fill:#1A2A28; font-size:88px; }
+        .cl-l { font-family: "Trajan Pro","Cinzel","Times New Roman",serif; font-weight:400; fill:#FFFFFF; font-size:88px; }
+        .tl-l { font-family: "Helvetica Neue","Helvetica","Arial",sans-serif; fill:#527872; font-size:33px; letter-spacing:7px; font-weight:400; }
+      </style></defs>
+      <rect x="113" y="52" width="72" height="162" rx="14" fill="#1A4A44"/>
+      <text x="82" y="122" text-anchor="middle" class="wm-l">C</text>
+      <text x="150" y="122" text-anchor="middle" class="cl-l">A</text>
+      <text x="192" y="122" class="wm-l" letter-spacing="4">NARY</text>
+      <text x="150" y="205" text-anchor="middle" class="cl-l">I</text>
+      <text x="192" y="205" class="wm-l" letter-spacing="4">NSTITUTE</text>
+      <line x1="50" y1="237" x2="650" y2="237" stroke="#1A4A44" stroke-width="3"/>
+      <text x="364" y="277" text-anchor="middle" class="tl-l">FOR AI POLICY</text>
+    </svg>
+  </div>
+<img src="icons/qr-important-problem.png" alt="QR code: canaryinstitute.ai/blog/most-important-problem" class="corner-qr">
+<div class="slide-num">4 / 13</div>
+</div>
+
+<!-- SLIDE 5 -->
+<div class="slide">
+  <div class="deck-topic">Arms Control for AI</div>
+  <div class="cluster-name">Complete: find every chip</div>
+
+  <div class="content">
+    <div class="figure-concept">
+      <figure class="fig">
+        <img src="icons/slide-04-asml-crates-tainan.jpg" alt="ASML air-freight containers in Tainan, Taiwan, 2025" class="fig-img">
+        <figcaption class="fig-credit">ASML machine containers, Tainan, May 2025 &middot; 4300streetcar / Wikimedia Commons, CC BY 4.0</figcaption>
+      </figure>
+      <div class="fig-text">
+      <div class="concept-title">Simple in concept, hard in practice</div>
+      <ul class="beats">
+        <li>Nuclear: follow the uranium from the mine, with accounting and paperwork for every customer</li>
+        <li>AI: the same idea, applied to chips</li>
+        <li>Chips are countable, since each one traces back to ASML</li>
+        <li>Most datacenters can be spotted from space</li>
+        <li><strong>The hard part is &ldquo;dark compute&rdquo;: chips that nobody declared.</strong></li>
+      </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-lockup">
+    <img src="icons/canary_X_bird.png" class="footer-bird" alt="Canary mark">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 335" aria-label="Canary Institute">
+      <defs><style>
+        .wm-l { font-family: "Trajan Pro","Cinzel","Times New Roman",serif; font-weight:400; fill:#1A2A28; font-size:88px; }
+        .cl-l { font-family: "Trajan Pro","Cinzel","Times New Roman",serif; font-weight:400; fill:#FFFFFF; font-size:88px; }
+        .tl-l { font-family: "Helvetica Neue","Helvetica","Arial",sans-serif; fill:#527872; font-size:33px; letter-spacing:7px; font-weight:400; }
+      </style></defs>
+      <rect x="113" y="52" width="72" height="162" rx="14" fill="#1A4A44"/>
+      <text x="82" y="122" text-anchor="middle" class="wm-l">C</text>
+      <text x="150" y="122" text-anchor="middle" class="cl-l">A</text>
+      <text x="192" y="122" class="wm-l" letter-spacing="4">NARY</text>
+      <text x="150" y="205" text-anchor="middle" class="cl-l">I</text>
+      <text x="192" y="205" class="wm-l" letter-spacing="4">NSTITUTE</text>
+      <line x1="50" y1="237" x2="650" y2="237" stroke="#1A4A44" stroke-width="3"/>
+      <text x="364" y="277" text-anchor="middle" class="tl-l">FOR AI POLICY</text>
+    </svg>
+  </div>
+<img src="icons/qr-important-problem.png" alt="QR code: canaryinstitute.ai/blog/most-important-problem" class="corner-qr">
+<div class="slide-num">5 / 13</div>
+</div>
+
+<!-- SLIDE 6 -->
+<div class="slide">
+  <div class="deck-topic">Arms Control for AI</div>
+  <div class="cluster-name">Correct: check the work</div>
+
+  <div class="content">
+    <div class="one-concept tight">
+      <img src="icons/slide-05-chip-trojan.svg" alt="Chip" class="icon-real">
+      <div class="concept-title">Easy for a reactor, hard for AI</div>
+      <ul class="beats">
+        <li>Reactor: uranium goes in, heat and electricity come out</li>
+        <li>Energy per kilogram is known, so add it up and look for a gap</li>
+        <li>AI has no such ledger: what matters is <em>what the chips computed</em></li>
+        <li>Each lab&rsquo;s methods are its most valuable secrets, and nobody will open the doors</li>
+        <li><strong>How do you check the work without seeing inside?</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-lockup">
+    <img src="icons/canary_X_bird.png" class="footer-bird" alt="Canary mark">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 335" aria-label="Canary Institute">
+      <defs><style>
+        .wm-l { font-family: "Trajan Pro","Cinzel","Times New Roman",serif; font-weight:400; fill:#1A2A28; font-size:88px; }
+        .cl-l { font-family: "Trajan Pro","Cinzel","Times New Roman",serif; font-weight:400; fill:#FFFFFF; font-size:88px; }
+        .tl-l { font-family: "Helvetica Neue","Helvetica","Arial",sans-serif; fill:#527872; font-size:33px; letter-spacing:7px; font-weight:400; }
+      </style></defs>
+      <rect x="113" y="52" width="72" height="162" rx="14" fill="#1A4A44"/>
+      <text x="82" y="122" text-anchor="middle" class="wm-l">C</text>
+      <text x="150" y="122" text-anchor="middle" class="cl-l">A</text>
+      <text x="192" y="122" class="wm-l" letter-spacing="4">NARY</text>
+      <text x="150" y="205" text-anchor="middle" class="cl-l">I</text>
+      <text x="192" y="205" class="wm-l" letter-spacing="4">NSTITUTE</text>
+      <line x1="50" y1="237" x2="650" y2="237" stroke="#1A4A44" stroke-width="3"/>
+      <text x="364" y="277" text-anchor="middle" class="tl-l">FOR AI POLICY</text>
+    </svg>
+  </div>
+<img src="icons/qr-important-problem.png" alt="QR code: canaryinstitute.ai/blog/most-important-problem" class="corner-qr">
+<div class="slide-num">6 / 13</div>
+</div>
+
+<!-- SLIDE 7 -->
+<div class="slide">
+  <div class="deck-topic">Arms Control for AI</div>
+  <div class="cluster-name">Inspect what leaves, not what&rsquo;s inside</div>
+
+  <div class="content">
+    <div class="figure-concept">
+      <figure class="fig">
+        <img src="icons/slide-03-inf-pershing-1989.jpg" alt="Soviet inspectors among dismantled Pershing II missiles, 1989" class="fig-img">
+        <figcaption class="fig-credit">Soviet inspectors, Pershing II elimination, Jan 1989 &middot; U.S. DoD photo (public domain)</figcaption>
+      </figure>
+      <div class="fig-text">
+      <div class="concept-title">Votkinsk and Magna, 1988&ndash;2001</div>
+      <ul class="beats">
+        <li>American inspectors lived at the gate of the Soviet missile plant in Votkinsk; Soviet inspectors did the same in Magna, Utah</li>
+        <li>Every rail car leaving the plant was measured and weighed</li>
+        <li>Big enough to hold a banned missile? It went through an x-ray, canister unopened</li>
+        <li>Eight times a year, inspectors picked one at random and looked inside</li>
+        <li><strong>Nobody saw inside the factory. Nobody had to.</strong></li>
+      </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-lockup">
+    <img src="icons/canary_X_bird.png" class="footer-bird" alt="Canary mark">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 335" aria-label="Canary Institute">
+      <defs><style>
+        .wm-l { font-family: "Trajan Pro","Cinzel","Times New Roman",serif; font-weight:400; fill:#1A2A28; font-size:88px; }
+        .cl-l { font-family: "Trajan Pro","Cinzel","Times New Roman",serif; font-weight:400; fill:#FFFFFF; font-size:88px; }
+        .tl-l { font-family: "Helvetica Neue","Helvetica","Arial",sans-serif; fill:#527872; font-size:33px; letter-spacing:7px; font-weight:400; }
+      </style></defs>
+      <rect x="113" y="52" width="72" height="162" rx="14" fill="#1A4A44"/>
+      <text x="82" y="122" text-anchor="middle" class="wm-l">C</text>
+      <text x="150" y="122" text-anchor="middle" class="cl-l">A</text>
+      <text x="192" y="122" class="wm-l" letter-spacing="4">NARY</text>
+      <text x="150" y="205" text-anchor="middle" class="cl-l">I</text>
+      <text x="192" y="205" class="wm-l" letter-spacing="4">NSTITUTE</text>
+      <line x1="50" y1="237" x2="650" y2="237" stroke="#1A4A44" stroke-width="3"/>
+      <text x="364" y="277" text-anchor="middle" class="tl-l">FOR AI POLICY</text>
+    </svg>
+  </div>
+<img src="icons/qr-important-problem.png" alt="QR code: canaryinstitute.ai/blog/most-important-problem" class="corner-qr">
+<div class="slide-num">7 / 13</div>
+</div>
+
+<!-- SLIDE 8 -->
+<div class="slide">
+  <div class="deck-topic">Arms Control for AI</div>
+  <div class="cluster-name">An x-ray machine both sides trust</div>
+
+  <div class="content">
+    <div class="figure-concept">
+      <figure class="fig">
+        <img src="icons/slide-06-fig1-splitter.png" alt="Passive optical splitters copy every prompt and response to the Verifier's hasher" class="fig-img">
+        <figcaption class="fig-credit">From &ldquo;If you can&rsquo;t trust, then verify&rdquo; (canaryinstitute.ai) &middot; splitters highlighted</figcaption>
+      </figure>
+      <div class="fig-text">
+      
+      <div class="concept-title">The Glass Perimeter &nbsp;&middot;&nbsp; <span style="font-size:16px; color:var(--color-muted); font-family:var(--font-ui); letter-spacing:0.1em;">AFTER CANKAYA, 2026</span></div>
+      <ul class="beats">
+        <li>Optical splitter: passive glass, no electronics, physically can&rsquo;t lie</li>
+        <li>Every prompt in, every response out, and both parties see the same photons</li>
+        <li>Each side processes on its own hardware, on its own soil</li>
+        <li><strong>The boundary between adversaries is literally glass. Their electronics never touch yours.</strong></li>
+      </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-lockup">
+    <img src="icons/canary_X_bird.png" class="footer-bird" alt="Canary mark">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 335" aria-label="Canary Institute">
+      <defs><style>
+        .wm-l { font-family: "Trajan Pro","Cinzel","Times New Roman",serif; font-weight:400; fill:#1A2A28; font-size:88px; }
+        .cl-l { font-family: "Trajan Pro","Cinzel","Times New Roman",serif; font-weight:400; fill:#FFFFFF; font-size:88px; }
+        .tl-l { font-family: "Helvetica Neue","Helvetica","Arial",sans-serif; fill:#527872; font-size:33px; letter-spacing:7px; font-weight:400; }
+      </style></defs>
+      <rect x="113" y="52" width="72" height="162" rx="14" fill="#1A4A44"/>
+      <text x="82" y="122" text-anchor="middle" class="wm-l">C</text>
+      <text x="150" y="122" text-anchor="middle" class="cl-l">A</text>
+      <text x="192" y="122" class="wm-l" letter-spacing="4">NARY</text>
+      <text x="150" y="205" text-anchor="middle" class="cl-l">I</text>
+      <text x="192" y="205" class="wm-l" letter-spacing="4">NSTITUTE</text>
+      <line x1="50" y1="237" x2="650" y2="237" stroke="#1A4A44" stroke-width="3"/>
+      <text x="364" y="277" text-anchor="middle" class="tl-l">FOR AI POLICY</text>
+    </svg>
+  </div>
+<img src="icons/qr-important-problem.png" alt="QR code: canaryinstitute.ai/blog/most-important-problem" class="corner-qr">
+<div class="slide-num">8 / 13</div>
+</div>
+
+<!-- SLIDE 9 -->
+<div class="slide">
+  <div class="deck-topic">Arms Control for AI</div>
+  <div class="cluster-name">Enter the sealed room</div>
+
+  <div class="content">
+    <div class="figure-concept">
+      <figure class="fig">
+        <img src="icons/slide-07-fig2-audit.png" alt="The air-gapped Audit Environment: both auditors replay, outputs must agree" class="fig-img">
+        <figcaption class="fig-credit">From &ldquo;If you can&rsquo;t trust, then verify&rdquo; (canaryinstitute.ai) &middot; Audit Environment detail</figcaption>
+      </figure>
+      <div class="fig-text">
+      
+      <div class="concept-title">Random spot-checks, matched replays</div>
+      <ul class="beats">
+        <li>Verifier picks an output at random (a coin flip is fine)</li>
+        <li>Weights, input, and manifest enter an air-gapped Audit Environment</li>
+        <li>Both sides replay the calculation; both compute the hash</li>
+        <li>Auditor emits one signed message: within-treaty, hashes match, done</li>
+        <li><strong>Model weights go in. Only a signed verdict comes out.</strong></li>
+      </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-lockup">
+    <img src="icons/canary_X_bird.png" class="footer-bird" alt="Canary mark">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 335" aria-label="Canary Institute">
+      <defs><style>
+        .wm-l { font-family: "Trajan Pro","Cinzel","Times New Roman",serif; font-weight:400; fill:#1A2A28; font-size:88px; }
+        .cl-l { font-family: "Trajan Pro","Cinzel","Times New Roman",serif; font-weight:400; fill:#FFFFFF; font-size:88px; }
+        .tl-l { font-family: "Helvetica Neue","Helvetica","Arial",sans-serif; fill:#527872; font-size:33px; letter-spacing:7px; font-weight:400; }
+      </style></defs>
+      <rect x="113" y="52" width="72" height="162" rx="14" fill="#1A4A44"/>
+      <text x="82" y="122" text-anchor="middle" class="wm-l">C</text>
+      <text x="150" y="122" text-anchor="middle" class="cl-l">A</text>
+      <text x="192" y="122" class="wm-l" letter-spacing="4">NARY</text>
+      <text x="150" y="205" text-anchor="middle" class="cl-l">I</text>
+      <text x="192" y="205" class="wm-l" letter-spacing="4">NSTITUTE</text>
+      <line x1="50" y1="237" x2="650" y2="237" stroke="#1A4A44" stroke-width="3"/>
+      <text x="364" y="277" text-anchor="middle" class="tl-l">FOR AI POLICY</text>
+    </svg>
+  </div>
+<img src="icons/qr-important-problem.png" alt="QR code: canaryinstitute.ai/blog/most-important-problem" class="corner-qr">
+<div class="slide-num">9 / 13</div>
+</div>
+
+<!-- SLIDE 10 -->
+<div class="slide">
+  <div class="deck-topic">Arms Control for AI</div>
+  <div class="cluster-name">Random beats exhaustive</div>
+
+  <div class="content">
+    <div class="one-concept">
+      <img src="icons/slide-08-dice-hash.svg" alt="Random draw to hash" class="icon-real">
+      <div class="concept-title">You do not have to audit everything</div>
+      <ul class="beats">
+        <li>Zero failures in <em>n</em> random audits &rarr; 95% confidence &lt;<strong>3/<em>n</em></strong> of traffic is dirty</li>
+        <li>300 audits/day &rarr; cheating bounded below <strong>1%</strong> of workload</li>
+        <li>10,000 audits/day &rarr; cheating bounded below <strong>0.03%</strong></li>
+        <li>The bound doesn&rsquo;t depend on datacenter size</li>
+        <li><strong>Cheating becomes almost impossible to hide.</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-lockup">
+    <img src="icons/canary_X_bird.png" class="footer-bird" alt="Canary mark">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 335" aria-label="Canary Institute">
+      <defs><style>
+        .wm-l { font-family: "Trajan Pro","Cinzel","Times New Roman",serif; font-weight:400; fill:#1A2A28; font-size:88px; }
+        .cl-l { font-family: "Trajan Pro","Cinzel","Times New Roman",serif; font-weight:400; fill:#FFFFFF; font-size:88px; }
+        .tl-l { font-family: "Helvetica Neue","Helvetica","Arial",sans-serif; fill:#527872; font-size:33px; letter-spacing:7px; font-weight:400; }
+      </style></defs>
+      <rect x="113" y="52" width="72" height="162" rx="14" fill="#1A4A44"/>
+      <text x="82" y="122" text-anchor="middle" class="wm-l">C</text>
+      <text x="150" y="122" text-anchor="middle" class="cl-l">A</text>
+      <text x="192" y="122" class="wm-l" letter-spacing="4">NARY</text>
+      <text x="150" y="205" text-anchor="middle" class="cl-l">I</text>
+      <text x="192" y="205" class="wm-l" letter-spacing="4">NSTITUTE</text>
+      <line x1="50" y1="237" x2="650" y2="237" stroke="#1A4A44" stroke-width="3"/>
+      <text x="364" y="277" text-anchor="middle" class="tl-l">FOR AI POLICY</text>
+    </svg>
+  </div>
+<img src="icons/qr-important-problem.png" alt="QR code: canaryinstitute.ai/blog/most-important-problem" class="corner-qr">
+<div class="slide-num">10 / 13</div>
+</div>
+
+<!-- SLIDE 11 -->
+<div class="slide">
+  <div class="deck-topic">Arms Control for AI</div>
+  <div class="cluster-name">Twenty-five people</div>
+
+  <div class="content">
+    <div class="one-concept">
+      <img src="icons/slide-10-twenty-five.svg" alt="Twenty-five people" class="icon-real">
+      <div class="concept-title">The linchpin field, and how few are in it</div>
+      <ul class="beats">
+        <li>~60 papers total in the entire field</li>
+        <li>~72 researchers who&rsquo;ve published; most are part-time</li>
+        <li>~25 full-time equivalents worldwide</li>
+        <li>All accumulated knowledge = two weeks of reading</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-lockup">
+    <img src="icons/canary_X_bird.png" class="footer-bird" alt="Canary mark">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 335" aria-label="Canary Institute">
+      <defs><style>
+        .wm-l { font-family: "Trajan Pro","Cinzel","Times New Roman",serif; font-weight:400; fill:#1A2A28; font-size:88px; }
+        .cl-l { font-family: "Trajan Pro","Cinzel","Times New Roman",serif; font-weight:400; fill:#FFFFFF; font-size:88px; }
+        .tl-l { font-family: "Helvetica Neue","Helvetica","Arial",sans-serif; fill:#527872; font-size:33px; letter-spacing:7px; font-weight:400; }
+      </style></defs>
+      <rect x="113" y="52" width="72" height="162" rx="14" fill="#1A4A44"/>
+      <text x="82" y="122" text-anchor="middle" class="wm-l">C</text>
+      <text x="150" y="122" text-anchor="middle" class="cl-l">A</text>
+      <text x="192" y="122" class="wm-l" letter-spacing="4">NARY</text>
+      <text x="150" y="205" text-anchor="middle" class="cl-l">I</text>
+      <text x="192" y="205" class="wm-l" letter-spacing="4">NSTITUTE</text>
+      <line x1="50" y1="237" x2="650" y2="237" stroke="#1A4A44" stroke-width="3"/>
+      <text x="364" y="277" text-anchor="middle" class="tl-l">FOR AI POLICY</text>
+    </svg>
+  </div>
+<img src="icons/qr-important-problem.png" alt="QR code: canaryinstitute.ai/blog/most-important-problem" class="corner-qr">
+<div class="slide-num">11 / 13</div>
+</div>
+
+<!-- SLIDE 12 -->
+<div class="slide">
+  <div class="deck-topic">Arms Control for AI</div>
+  <div class="cluster-name">Six problem areas, all open</div>
+
+  <div class="content">
+    <div class="areas-grid">
+      <div class="area-tile">
+        <div class="area-title">Hardware &amp; optics</div>
+        <div class="area-desc">800G passive taps, tamper-evident enclosures, fast memory wiping</div>
+      </div>
+      <div class="area-tile">
+        <div class="area-title">Networking &amp; systems</div>
+        <div class="area-desc">Line-rate packet hashing, detecting distributed training on the wire</div>
+      </div>
+      <div class="area-tile">
+        <div class="area-title">Cryptography</div>
+        <div class="area-desc">ZK proofs of inference/training at frontier scale, bit-exact replay</div>
+      </div>
+      <div class="area-tile">
+        <div class="area-title">Red-teaming</div>
+        <div class="area-desc">Nobody is red-teaming the whole regime yet: TEE, HEM, spoofing</div>
+      </div>
+      <div class="area-tile">
+        <div class="area-title">Physical evidence</div>
+        <div class="area-desc">Power traces, thermal signatures, satellite imagery, grid accounting</div>
+      </div>
+      <div class="area-tile">
+        <div class="area-title">Policy &amp; institutions</div>
+        <div class="area-desc">Attribution ladders, deal-stability, the international body itself</div>
+      </div>
+    </div>
+
+    <div class="project-callout">
+      Living project lists: <strong>Proofworks</strong> &nbsp;&middot;&nbsp; <strong>AI-2040</strong> &nbsp;&middot;&nbsp; <strong>Amodo</strong> &nbsp;&middot;&nbsp; <strong>Compute Verification Project</strong>
+    </div>
+
+    <div class="punchline">
+      <strong>Six months of your work = a couple percentage points of the field.</strong>
+    </div>
+  </div>
+
+  <div class="footer-lockup">
+    <img src="icons/canary_X_bird.png" class="footer-bird" alt="Canary mark">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 335" aria-label="Canary Institute">
+      <defs><style>
+        .wm-l { font-family: "Trajan Pro","Cinzel","Times New Roman",serif; font-weight:400; fill:#1A2A28; font-size:88px; }
+        .cl-l { font-family: "Trajan Pro","Cinzel","Times New Roman",serif; font-weight:400; fill:#FFFFFF; font-size:88px; }
+        .tl-l { font-family: "Helvetica Neue","Helvetica","Arial",sans-serif; fill:#527872; font-size:33px; letter-spacing:7px; font-weight:400; }
+      </style></defs>
+      <rect x="113" y="52" width="72" height="162" rx="14" fill="#1A4A44"/>
+      <text x="82" y="122" text-anchor="middle" class="wm-l">C</text>
+      <text x="150" y="122" text-anchor="middle" class="cl-l">A</text>
+      <text x="192" y="122" class="wm-l" letter-spacing="4">NARY</text>
+      <text x="150" y="205" text-anchor="middle" class="cl-l">I</text>
+      <text x="192" y="205" class="wm-l" letter-spacing="4">NSTITUTE</text>
+      <line x1="50" y1="237" x2="650" y2="237" stroke="#1A4A44" stroke-width="3"/>
+      <text x="364" y="277" text-anchor="middle" class="tl-l">FOR AI POLICY</text>
+    </svg>
+  </div>
+<img src="icons/qr-important-problem.png" alt="QR code: canaryinstitute.ai/blog/most-important-problem" class="corner-qr">
+<div class="slide-num">12 / 13</div>
+</div>
+
+<!-- SLIDE 13 -->
+<div class="slide">
+  <div class="deck-topic">Arms Control for AI</div>
+  <div class="cluster-name">If we want to, we can</div>
+
+  <div class="content">
+    <div class="closing">
+      <div class="soundbite">
+        Whether we pace the frontier isn&rsquo;t a technology question.<br>
+        It&rsquo;s a question of whether we want to.
+      </div>
+      <div class="contact">
+        <a href="mailto:dan@canaryinstitute.ai">dan@canaryinstitute.ai</a>
+      </div>
+      <div class="qr-block">
+        <div class="qr-label">Scan &rarr; canaryinstitute.ai</div>
+        <img src="icons/qr-canary.png" alt="QR code to canaryinstitute.ai" class="qr-real">
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-lockup">
+    <img src="icons/canary_X_bird.png" class="footer-bird" alt="Canary mark">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 335" aria-label="Canary Institute">
+      <defs><style>
+        .wm-l { font-family: "Trajan Pro","Cinzel","Times New Roman",serif; font-weight:400; fill:#1A2A28; font-size:88px; }
+        .cl-l { font-family: "Trajan Pro","Cinzel","Times New Roman",serif; font-weight:400; fill:#FFFFFF; font-size:88px; }
+        .tl-l { font-family: "Helvetica Neue","Helvetica","Arial",sans-serif; fill:#527872; font-size:33px; letter-spacing:7px; font-weight:400; }
+      </style></defs>
+      <rect x="113" y="52" width="72" height="162" rx="14" fill="#1A4A44"/>
+      <text x="82" y="122" text-anchor="middle" class="wm-l">C</text>
+      <text x="150" y="122" text-anchor="middle" class="cl-l">A</text>
+      <text x="192" y="122" class="wm-l" letter-spacing="4">NARY</text>
+      <text x="150" y="205" text-anchor="middle" class="cl-l">I</text>
+      <text x="192" y="205" class="wm-l" letter-spacing="4">NSTITUTE</text>
+      <line x1="50" y1="237" x2="650" y2="237" stroke="#1A4A44" stroke-width="3"/>
+      <text x="364" y="277" text-anchor="middle" class="tl-l">FOR AI POLICY</text>
+    </svg>
+  </div>
+<div class="slide-num">13 / 13</div>
+</div>
+
+</body>
+</html>
