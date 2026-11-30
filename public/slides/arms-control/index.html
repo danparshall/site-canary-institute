@@ -433,6 +433,18 @@
     .slide:last-child { break-after: auto; }
   }
 </style>
+
+<style id="present-mode">
+  @media screen {
+    html, body { height: 100%; overflow: hidden; background: #000; }
+    .slide { display: none; position: fixed; left: 50%; top: 50%; margin: 0; box-shadow: none;
+             transform: translate(-50%, -50%) scale(var(--fit, 1)); transform-origin: center center; }
+    .slide.active { display: flex; }
+    #present-hint { position: fixed; bottom: 10px; right: 14px; color: #777; font: 12px Helvetica, Arial, sans-serif;
+                    letter-spacing: 0.08em; transition: opacity 1s; z-index: 10; }
+  }
+  @media print { #present-hint { display: none; } }
+</style>
 </head>
 <body>
 
@@ -1010,5 +1022,41 @@
 <div class="slide-num">13 / 13</div>
 </div>
 
+
+<div id="present-hint">&larr; &rarr; to move &middot; F for fullscreen</div>
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var i = Math.min(Math.max((parseInt(location.hash.slice(1), 10) || 1) - 1, 0), slides.length - 1);
+  function fit() {
+    var k = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    document.documentElement.style.setProperty('--fit', k);
+  }
+  function show(n) {
+    i = Math.min(Math.max(n, 0), slides.length - 1);
+    slides.forEach(function (s, j) { s.classList.toggle('active', j === i); });
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  function fullscreen() {
+    if (document.fullscreenElement) { document.exitFullscreen(); }
+    else { document.documentElement.requestFullscreen(); }
+  }
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ' || k === 'Enter') { show(i + 1); e.preventDefault(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace') { show(i - 1); e.preventDefault(); }
+    else if (k === 'Home') { show(0); }
+    else if (k === 'End') { show(slides.length - 1); }
+    else if (k === 'f' || k === 'F') { fullscreen(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('a')) return;
+    show(e.clientX < window.innerWidth / 3 ? i - 1 : i + 1);
+  });
+  window.addEventListener('resize', fit);
+  fit(); show(i);
+  setTimeout(function () { document.getElementById('present-hint').style.opacity = 0; }, 4000);
+})();
+</script>
 </body>
 </html>
