@@ -8,5 +8,6 @@ export default defineConfig({
   integrations: [staticSiteHeader()],
   redirects: {
     '/verification': '/blog/most-important-problem/',
+    '/blog/distributed-compute-isnt-scary': '/blog/distributed-ai-training-isnt-scary/',
   },
 });

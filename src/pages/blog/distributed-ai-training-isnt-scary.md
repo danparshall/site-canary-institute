@@ -1,6 +1,6 @@
 ---
 layout: ../../layouts/BlogPostLayout.astro
-title: "Distributed compute is less scary than I thought"
+title: "Distributed AI training is less scary than I thought"
 description: "Existing grid infrastructure can tell us what we need to know"
 date: "2026-12-02"
 author: "Daniel Parshall, Ph.D."
@@ -9,7 +9,7 @@ area: "compute-verification"
 
 *Existing grid infrastructure can tell us what we need to know*
 
-*In alignment with our [AI Usage policy](https://canaryinstitute.ai/about#ai-usage), the Pangram score of [this piece](https://www.pangram.com/history/d2af246a-2316-41f5-82a4-2f3664eac480): **100% human**.*
+*In alignment with our [AI Usage policy](https://canaryinstitute.ai/about#ai-usage), the Pangram score of [this piece](https://www.pangram.com/history/3e061b5f-1dd8-4e9d-a3f6-9daee0353267): **100% human**.*
 
 ---
 
