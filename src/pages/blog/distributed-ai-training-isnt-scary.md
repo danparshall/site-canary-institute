@@ -1,15 +1,15 @@
 ---
 layout: ../../layouts/BlogPostLayout.astro
 title: "Distributed AI training is less scary than I thought"
-description: "Existing grid infrastructure can tell us what we need to know"
+description: "Existing power-grid infrastructure can tell us what we need to know"
 date: "2026-12-02"
 author: "Daniel Parshall, Ph.D."
 area: "compute-verification"
 ---
 
-*Existing grid infrastructure can tell us what we need to know*
+*Existing power-grid infrastructure can tell us what we need to know*
 
-*In alignment with our [AI Usage policy](https://canaryinstitute.ai/about#ai-usage), the Pangram score of [this piece](https://www.pangram.com/history/3e061b5f-1dd8-4e9d-a3f6-9daee0353267): **100% human**.*
+*In alignment with our [AI Usage policy](https://canaryinstitute.ai/about#ai-usage), the Pangram score of [this piece](https://www.pangram.com/history/9a8b5be2-5bb2-48cc-a968-d93a2f93f456): **100% human**.*
 
 ---
 
