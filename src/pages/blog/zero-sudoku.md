@@ -9,7 +9,7 @@ area: "compute-verification"
 
 *Sounds insane, but they really are exactly what they say on the tin.*
 
-*In alignment with our [AI Usage policy](https://canaryinstitute.ai/about#ai-usage), the Pangram score of [this piece](https://www.pangram.com/history/b4efef9a-0751-450e-b9d9-d321980287c0): **100% human**.*
+*In alignment with our [AI Usage policy](https://canaryinstitute.ai/about#ai-usage), the Pangram score of [this piece](https://www.pangram.com/history/b55fd96b-7399-4d8c-bd97-02e34ebd72be): **100% human**.*
 
 ---
 
@@ -17,7 +17,7 @@ Whenever cryptographers start talking, I feel like it’s something not meant fo
 
 The simplest possible example is this: you’d like to convince someone that you’re holding a red card, but you don’t want to expose your card value. An alternative is you could go through the deck and show them all the **black** cards; they wouldn’t know what the value of your card was, but you would have proved that it was indeed red.[^joker]
 
-If that example is good enough to convince you, by all means stop now. But if not, then read on, if you dare!
+If that example is good enough to convince you, by all means stop now. But if not... then read on, if you dare!
 
 
 ## Sudoku in Arkham
