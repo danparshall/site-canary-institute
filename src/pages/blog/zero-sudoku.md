@@ -9,7 +9,7 @@ area: "compute-verification"
 
 *Sounds insane, but they really are exactly what they say on the tin.*
 
-*In alignment with our [AI Usage policy](https://canaryinstitute.ai/about#ai-usage), the Pangram score of [this piece](https://www.pangram.com/history/e0ead1d7-282b-4d2b-a69f-7875526da92f): **100% human**.*
+*In alignment with our [AI Usage policy](https://canaryinstitute.ai/about#ai-usage), the Pangram score of [this piece](https://www.pangram.com/history/b4efef9a-0751-450e-b9d9-d321980287c0): **100% human**.*
 
 ---
 
@@ -26,11 +26,11 @@ Sudoku has a surprising number of variants (e.g. the famed [XKCD version](https:
 
 The simplest nontrivial sudoku is 4x4; just as in normal 9x9 sudoku, every row, column, and block must contain each of the possible digits (1-4) exactly once. Here’s one starting board:
 
-![The puzzle. Grey cells are the givens.](https://canaryinstitute.ai/images/zero-sudoku-fig1-starting-grid.png)
+![The puzzle. Grey cells are the given starting cells.](https://canaryinstitute.ai/images/zero-sudoku-fig1-starting-grid.png)
 
-*The puzzle. Grey cells are the givens.*
+*The puzzle. Grey cells are the given starting cells.*
 
-The grey squares are the givens. Normally the digits would be black, but because much of the trick to ZKP involves relabeling, I’m going to use colors to make it easier to keep track of. We’re also going to use a bit of cryptospeak, and call my role Prover, and the other role Verifier.
+The grey squares are the given starting cells. Normally the digits would be black, but because much of the trick to ZKP involves relabeling, I’m going to use colors to make it easier to keep track of. We’re also going to use a bit of cryptospeak, and call my role Prover, and the other role Verifier.
 
 Now, imagine that I have solved this sudoku, and want to convince you that I have the solution; the obvious way would be to fill it out and show the Verifier the answer, but cryptographers **hate** revealing any information, **ever**. So in this example, crucially, I have to prove to the Verifier that I *know* the solution, but don’t want to help them find the solution at **all**.
 
@@ -102,7 +102,7 @@ Then I turn them face down and lift the screen, showing the Verifier that I have
 
 *Round 2: column 3 revealed.*
 
-Notice that the Verifier has learned **only** that my arrangement was *consistent* with having a correct solution, but because I’ve swapped the letters around, they’ve learned **nothing** about the actual answer!  But now that I’ve revealed this Euclidean column, it means either I really do know the solution, or I’ve gotten lucky twice. Since there are 13 things the Verifier could ask each round (4 rows, 4 columns, 4 blocks, or the givens), the chance of getting lucky twice is 85%[^squared].
+Notice that the Verifier has learned **only** that my arrangement was *consistent* with having a correct solution, but because I’ve swapped the letters around, they’ve learned **nothing** about the actual answer!  But now that I’ve revealed this Euclidean column, it means either I really do know the solution, or I’ve gotten lucky twice. Since there are 13 things the Verifier could ask each round (4 rows, 4 columns, 4 blocks, or the given starting cells), the chance of getting lucky twice is 85%[^squared].
 
 ## Round 3
 
@@ -112,11 +112,11 @@ Once again, I put up the screen, and relabel my solution:
 
 *Round 3, behind the screen.*
 
-I then turn the cards face-down again, and let the Verifier choose a new question to ask. They might think that while I’ve shown that I probably have **a** solution, I haven’t proven that I have the solution to **this particular** puzzle. So the Verifier demands that I reveal the given boxes, and I show them:
+I then turn the cards face-down again, and let the Verifier choose a new question to ask. They might think that while I’ve shown that I probably have **a** solution, I haven’t proven that I have the solution to **this particular** puzzle. So the Verifier demands that I reveal the given starting cells, and I show them:
 
-![Round 3: the givens revealed.](https://canaryinstitute.ai/images/zero-sudoku-fig7-round3-reveal-givens.png)
+![Round 3: the given starting cells revealed.](https://canaryinstitute.ai/images/zero-sudoku-fig7-round3-reveal-givens.png)
 
-*Round 3: the givens revealed.*
+*Round 3: the given starting cells revealed.*
 
 Since my relabeling has the same cards in the upper-left and lower-right corners, it’s likely that I really do know something they don’t. While the Verifier can clearly determine my mapping between the digits and the letters in **this** round, that eldritch knowledge does them no good the next round, because I will have relabeled the digits once more.  Even if they ask me to revisit one of the rows or columns that I’ve shown before, they still learn absolutely nothing, because the letters might be completely different that round. They only learn that my revelation is *consistent with* a solution, but not the solution itself.
 
