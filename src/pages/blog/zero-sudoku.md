@@ -9,13 +9,13 @@ area: "compute-verification"
 
 *Sounds insane, but they really are exactly what they say on the tin.*
 
-*In alignment with our [AI Usage policy](https://canaryinstitute.ai/about#ai-usage), the Pangram score of [this piece](https://www.pangram.com/history/b55fd96b-7399-4d8c-bd97-02e34ebd72be): **100% human**.*
+*In alignment with our [AI Usage policy](https://canaryinstitute.ai/about#ai-usage), the Pangram score of [this piece](https://www.pangram.com/history/d103b1fd-b8aa-4729-a1df-d0337117970c): **100% human**.*
 
 ---
 
 Whenever cryptographers start talking, I feel like it’s something not meant for the mind of mortal man.  I basically just hear “... and then using black magic, we did the thing!”.  But now that zero-knowledge proofs (ZKPs) are one of the most promising ideas in compute verification, I figured it was worth the time to understand them, ideally without going crazy.[^insane] I know the cryptographers *say* zero-knowledge, but how?
 
-The simplest possible example is this: you’d like to convince someone that you’re holding a red card, but you don’t want to expose your card value. An alternative is you could go through the deck and show them all the **black** cards; they wouldn’t know what the value of your card was, but you would have proved that it was indeed red.[^joker]
+The simplest possible example is this: you’d like to convince someone that you’re holding a red card, but you don’t want to expose your card value. An alternate method is that you could go through the deck and show them all the **black** cards; they wouldn’t know what the value of your card was, but you would have proved that it was indeed red.[^joker]
 
 If that example is good enough to convince you, by all means stop now. But if not... then read on, if you dare!
 
@@ -118,7 +118,7 @@ I then turn the cards face-down again, and let the Verifier choose a new questio
 
 *Round 3: the given starting cells revealed.*
 
-Since my relabeling has the same cards in the upper-left and lower-right corners, it’s likely that I really do know something they don’t. While the Verifier can clearly determine my mapping between the digits and the letters in **this** round, that eldritch knowledge does them no good the next round, because I will have relabeled the digits once more.  Even if they ask me to revisit one of the rows or columns that I’ve shown before, they still learn absolutely nothing, because the letters might be completely different that round. They only learn that my revelation is *consistent with* a solution, but not the solution itself.
+Since my relabeling has the same cards in the upper-left and lower-right corners, it’s likely that I really do know something they don’t. While the Verifier can clearly determine my mapping between the digits and the letters in **this** round, that knowledge does them no good the next round, because I will have relabeled the digits once more.  Even if they ask me to revisit one of the rows or columns that I’ve shown before, they still learn absolutely nothing, because the letters might be completely different that round. They only learn that my revelation is *consistent with* a solution, but not the solution itself.
 
 ## Round N: more sanity checks
 
