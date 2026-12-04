@@ -3,7 +3,7 @@ layout: ../../layouts/BlogPostLayout.astro
 title: "The most important problem you've never heard of"
 description: "Compute verification is the linchpin of pacing agreements... and only around 25 people are working on it full-time."
 date: "2026-09-15"
-updated: "2026-12-03"
+updated: "2026-12-04"
 author: "Daniel Parshall, Ph.D."
 area: "compute-verification"
 ---
@@ -42,6 +42,7 @@ I hope you join our ranks!  If you, personally, work on a Verification problem f
 - [Gaming (out) the system](https://canaryinstitute.ai/blog/gaming-the-system/): how verification changes the stampede dynamics of an AI race, with an [interactive model](https://canaryinstitute.ai/research/stampede/) to play with.
 - [Distributed AI training is less scary than I thought](https://canaryinstitute.ai/blog/distributed-ai-training-isnt-scary/): how existing power-grid infrastructure can find covert training runs split across many small sites.
 - [Black magic and crayons: zero-knowledge proofs](https://canaryinstitute.ai/blog/zero-sudoku/): a descent into an eldritch technique.
+- [Arms control for AI](https://canaryinstitute.ai/blog/arms-control-for-ai/): nobody wins an arms race.
 
 ## Other resources
 
