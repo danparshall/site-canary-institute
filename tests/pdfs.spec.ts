@@ -26,6 +26,11 @@ for (const { title, href } of posters) {
   });
 }
 
+test('/papers/ redirects to the PDFs page', async ({ page }) => {
+  await page.goto('papers/');
+  await expect(page).toHaveURL(/\/pdfs\/$/);
+});
+
 const resumes = [
   { title: 'Resume: Dan Parshall (1 page)', href: '/papers/parshall-resume-1page-2026-12-06.pdf' },
   { title: 'Resume: Dan Parshall (2 pages)', href: '/papers/parshall-resume-2page-2026-12.pdf' },
