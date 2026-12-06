@@ -27,7 +27,7 @@ for (const { title, href } of posters) {
 }
 
 const resumes = [
-  { title: 'Resume: Dan Parshall (1 page)', href: '/papers/parshall-resume-1page-2026-12.pdf' },
+  { title: 'Resume: Dan Parshall (1 page)', href: '/papers/parshall-resume-1page-2026-12-06.pdf' },
   { title: 'Resume: Dan Parshall (2 pages)', href: '/papers/parshall-resume-2page-2026-12.pdf' },
 ];
 
