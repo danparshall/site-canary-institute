@@ -3,13 +3,14 @@ layout: ../../layouts/BlogPostLayout.astro
 title: "Black magic and crayons: zero-knowledge proofs"
 description: "Sounds insane, but they really are exactly what they say on the tin."
 date: "2026-12-03"
+updated: "2026-12-07"
 author: "Daniel Parshall, Ph.D."
 area: "compute-verification"
 ---
 
 *Sounds insane, but they really are exactly what they say on the tin.*
 
-*In alignment with our [AI Usage policy](https://canaryinstitute.ai/about#ai-usage), the Pangram score of [this piece](https://www.pangram.com/history/d103b1fd-b8aa-4729-a1df-d0337117970c): **100% human**.*
+*In alignment with our [AI Usage policy](https://canaryinstitute.ai/about#ai-usage), the Pangram score of [this piece](https://www.pangram.com/history/c2fcf18d-1e6f-49ad-a26a-a2d2e0255885): **100% human**.*
 
 ---
 
@@ -17,7 +18,7 @@ Whenever cryptographers start talking, I feel like it’s something not meant fo
 
 The simplest possible example is this: you’d like to convince someone that you’re holding a red card, but you don’t want to expose your card value. An alternate method is that you could go through the deck and show them all the **black** cards; they wouldn’t know what the value of your card was, but you would have proved that it was indeed red.[^joker]
 
-If that example is good enough to convince you, by all means stop now. But if not... then read on, if you dare!
+If that example is good enough to convince you, by all means stop now. But if not, the core idea isn’t “proof” in the conventional mathematical sense, it’s more like “If I flip a coin and it comes up heads 100 times in a row, we would have to conclude it always comes up heads”.  So read on... if you dare!
 
 
 ## Sudoku in Arkham
