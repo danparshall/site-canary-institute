@@ -9,7 +9,7 @@ area: "compute-verification"
 
 *Nobody "wins" an arms race.*
 
-*In alignment with our [AI Usage policy](https://canaryinstitute.ai/about#ai-usage), the Pangram score of [this piece](https://www.pangram.com/history/52a09c37-5bf8-4e0f-89a4-c5cf53313ce3): **100% human**.*
+*In alignment with our [AI Usage policy](https://canaryinstitute.ai/about#ai-usage), the Pangram score of [this piece](https://www.pangram.com/history/669e2a7e-cb4b-4dcf-b858-5bab9996a31c): **100% human**.*
 
 ---
 
@@ -17,7 +17,7 @@ One common refrain in the AI discourse is "but we can't risk losing the race to 
 
 But we know how to stop an arms race; we've done it before!  The USA and the USSR were in the mother of all arms races, each having built enough nuclear weapons to destroy each other's populations several times over; and yet, they were able to have a reverse standoff, lowering the tension one step at a time.
 
-There were many tense moments in the early days of the treaty negotiations, which make their own interesting story.  But mostly it came down to finding a way that both sides could "trust, but verify" (*доверяй, но проверяй*).  Both the AI and nuclear scenarios are made more complicated because nuclear power and AI are "dual use" technologies, which can be used for good or ill.  So even today, the IAEA helps make sure that countries aren't creating nuclear weapons, using the two-pronged approach:
+There were many tense moments in the early days of the treaty negotiations, which make their own interesting story.  But mostly it came down to finding a way that both sides could "trust, but verify" (*доверяй, но проверяй*).  Both the AI and nuclear scenarios are made more complicated because nuclear power and AI are "dual use" technologies, which can be used for good or ill.  So even today, the IAEA helps make sure that countries aren't creating nuclear weapons, using a two-pronged approach:
 
 - Completeness: make sure all uranium/chips are declared; then you know that only a bad guy would have undeclared material
 - Correctness: given that uranium/chips have been declared, make sure that they're being used in a treaty-compliant manner
