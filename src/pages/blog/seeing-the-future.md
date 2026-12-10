@@ -13,6 +13,10 @@ area: "ai-governance"
 
 ---
 
+![A 1957 civil defense display titled "a modern Grandma's Pantry," with a sign reading "Seven day food supply for family of four" above a table stacked with canned and boxed groceries.](https://canaryinstitute.ai/images/seeing-the-future-grandmas-pantry-1957.jpg)
+
+*A "modern Grandma's Pantry" civil defense display in Maine, 1957, recommending a seven-day food supply for a family of four.*[^pantry]
+
 Predicting the trajectory of an exponential is really, really hard, because they accelerate from almost nothing, to a very big deal, in a short period of time.  By their very nature, any response will either appear an overreaction, or will occur far too late. The handful of folks who were taking COVID seriously in January of 2020 looked, at the time, *completely insane*.[^cdc][^trump]  But if you pay attention, and can extrapolate just a little bit from current trends, it's almost like seeing the future.
 
 ## Just the basics
@@ -47,7 +51,7 @@ Jakub Pachocki, OpenAI's chief scientist, [told MIT Technology Review](https://w
 
 Over the summer, many of the world's leading economists signed the "[We Must Act Now](https://wemustactnow.ai)" statement, which urges economists, policymakers and tech leaders to prepare for an economic transformation "larger than the Industrial Revolution".  While the Industrial Revolution was indisputably beneficial, it was equally disruptive.
 
-Over 1,300 lab employees [called for](https://pacingthefrontier.com) the development of technology to enable pacing the frontier (I agree that this is a [very important problem](https://canaryinstitute.ai/blog/most-important-problem/), and is what I'm focused on right now). On December 8, Brad Smith of Microsoft [wrote](https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/):
+Over 1,300 lab employees [called for](https://pacingthefrontier.com) the development of technology to enable pacing the frontier (I agree that this is a [very important problem](https://canaryinstitute.ai/blog/most-important-problem/), and is what I'm focused on right now). Earlier this week, Brad Smith of Microsoft [wrote](https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/):
 
 > AI must remain under human control. Yet in 2026, AI systems have defied instructions, AI-enabled cyberattacks have penetrated and taken down services and experts warn that frontier model capabilities may soon outpace effective human oversight. Put simply, technology is moving faster than our collective ability to keep the public safe.
 
@@ -68,6 +72,8 @@ We can't hedge against every possible outcome; most of us don't have the time, e
 > This is the first point to be made: and the first action to be taken is to pull ourselves together. If we are all going to be destroyed by an atomic bomb, let that bomb when it comes find us doing sensible and human things—praying, working, teaching, reading, listening to music, bathing the children, playing tennis, chatting to our friends over a pint and a game of darts—not huddled together like frightened sheep and thinking about bombs. They may break our bodies (a microbe can do that) but they need not dominate our minds.
 
 I think this is good advice; we should spend these days as we would spend all of them: accepting that there are forces beyond our control, and choosing to hug our children, kiss our spouses, and cherish the moments that we have.
+
+[^pantry]: Photo from the Federal Civil Defense Administration, Region I, "Information and Publications Maine, 1957," Civil Defense Photographs, Record Group 304, National Archives at Boston ([NAID 81225148](https://catalog.archives.gov/id/81225148)), which lists its use as unrestricted. Cropped.
 
 [^cdc]: On January 21, 2020, the CDC said it "continues to believe the risk of 2019-nCoV to the American public at large remains low at this time." ([CDC press release](https://archive.cdc.gov/www_cdc_gov/media/releases/2020/p0121-novel-coronavirus-travel-case.html))
 
