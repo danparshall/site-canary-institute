@@ -47,7 +47,11 @@ Just a few days ago, the head of MI6 [said](https://www.gov.uk/government/speech
 
 > With imminent recursive self-improvement we must have the mechanisms in place to ensure AI capabilities don't surge beyond our ability to oversee or control them.
 
-Jakub Pachocki, OpenAI's chief scientist, [told MIT Technology Review](https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point/) this week that "unchecked development could lead to systems that are just generally smarter than people and that people cannot really control," and that letting AI drive its own improvement could mean "creating, you know—you could call it a species of machine that we just cannot compete with." His conclusion: "We must establish a stopping point."
+Jakub Pachocki, OpenAI's chief scientist, [told MIT Technology Review](https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point/) this week:
+
+> I'm worried that unchecked development could lead to systems that are just generally smarter than people and that people cannot really control.
+
+He warned that letting AI drive its own improvement could mean "creating, you know—you could call it a species of machine that we just cannot compete with." His conclusion: "We must establish a stopping point."
 
 Over the summer, many of the world's leading economists signed the "[We Must Act Now](https://wemustactnow.ai)" statement, which urges economists, policymakers and tech leaders to prepare for an economic transformation "larger than the Industrial Revolution".  While the Industrial Revolution was indisputably beneficial, it was equally disruptive.
 
