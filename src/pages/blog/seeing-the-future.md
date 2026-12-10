@@ -9,7 +9,7 @@ area: "ai-governance"
 
 *Things are likely to get weird; you should take it seriously without panicking.*
 
-*In alignment with our [AI Usage policy](https://canaryinstitute.ai/about#ai-usage), the Pangram score of [this piece](https://www.pangram.com/history/ce3807f1-b9fa-4d72-b083-22069d5c9346): **96% human**.*
+*In alignment with our [AI Usage policy](https://canaryinstitute.ai/about#ai-usage), the Pangram score of [this piece](https://www.pangram.com/history/de1f503b-04a1-403e-b4d7-708accaa5d8c): **99% human**.*
 
 ---
 
