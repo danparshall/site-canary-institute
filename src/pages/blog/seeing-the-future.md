@@ -1,13 +1,13 @@
 ---
 layout: ../../layouts/BlogPostLayout.astro
 title: "Seeing the future"
-description: "Things are likely to get weird."
+description: "Things are likely to get weird; you should take it seriously without panicking."
 date: "2026-12-10"
 author: "Daniel Parshall, Ph.D."
 area: "ai-governance"
 ---
 
-*Things are likely to get weird.*
+*Things are likely to get weird; you should take it seriously without panicking.*
 
 *In alignment with our [AI Usage policy](https://canaryinstitute.ai/about#ai-usage), the Pangram score of [this piece](https://www.pangram.com/history/ce3807f1-b9fa-4d72-b083-22069d5c9346): **96% human**.*
 
