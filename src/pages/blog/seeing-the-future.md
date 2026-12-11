@@ -3,6 +3,7 @@ layout: ../../layouts/BlogPostLayout.astro
 title: "Seeing the future"
 description: "Things are likely to get weird; you should take it seriously without panicking."
 date: "2026-12-10"
+updated: "2026-12-11"
 author: "Daniel Parshall, Ph.D."
 area: "ai-governance"
 ---
@@ -39,7 +40,9 @@ The UK's National Risk Register plans for a nationwide grid failure in which "fu
 Almost none of the governments are saying "this is because of increased systemic risks due to AI", but looking at what the leaders of AI labs do is instructive.  Altman told the New Yorker that he keeps "guns, gold, potassium iodide, antibiotics, batteries, water, gas masks from the Israeli Defense Force," plus land in Big Sur he could fly to.[^altman]  Ilya Sutskever (formerly OpenAI, now [Safe Superintelligence](https://ssi.inc)) told a group of new researchers, "We're definitely going to build a bunker before we release AGI", and two other people confirmed he mentioned it often.[^hao]  Zuckerberg has a ranch on Kauai that is being fitted with an underground shelter of roughly 5,000 square feet.[^kauai]  And recently, Axios reports that leaders at OpenAI, Anthropic and other labs are privately war-gaming what happens in a catastrophic AI incident, and considering a cyber attack that cuts off access to any or all of financial services, the internet, power and water; they expect something likely within the next 12 months.[^axios]  Edouard and Jeremie Harris, who have spent years in conversation with frontier-lab staff, write that many current and former employees are taking these measures themselves, including setting up places to go; the *Wall Street Journal* reported in September that some of Anthropic's earliest employees are considering buying remote land for exactly that reason.[^harris][^wsj]  The actions of these folks reveal that they think it's worth preparing for serious disruptions in any event, and the rest of us should take heed.
 
 ## This probably isn't overreacting
-It's not possible to attribute all of this to AI, but we do have many reasons to think that AI will be a technology that produces a great deal of change and upheaval.  Just last month, the UK's AI Security Institute (AISI) [sent a letter to the Prime Minister](https://www.gov.uk/government/publications/letter-to-prime-minister-andy-burnham-from-ai-security-institute-29-november-2026), in which they said:
+It's not possible to attribute all of this to AI, but we do have many reasons to think that AI will be a technology that produces a great deal of change and upheaval.  Over the summer, many of the world's leading economists signed the "[We Must Act Now](https://wemustactnow.ai)" statement, which urges economists, policymakers and tech leaders to prepare for an economic transformation "larger than the Industrial Revolution".  While the Industrial Revolution was indisputably beneficial, it was equally disruptive.
+
+Just last month, the UK's AI Security Institute (AISI) [sent a letter to the Prime Minister](https://www.gov.uk/government/publications/letter-to-prime-minister-andy-burnham-from-ai-security-institute-29-november-2026), in which they said:
 
 > We believe, though remain highly uncertain, that on the current course AI capabilities could advance faster than the ability to oversee and control them with potentially significant consequences for harm.
 
@@ -47,19 +50,27 @@ Just a few days ago, the head of MI6 [said](https://www.gov.uk/government/speech
 
 > With imminent recursive self-improvement we must have the mechanisms in place to ensure AI capabilities don't surge beyond our ability to oversee or control them.
 
-Jakub Pachocki, OpenAI's chief scientist, [told MIT Technology Review](https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point/) this week:
+Those are public statements by economists and government officials.  The statements by AI scientists are more alarming.  Paul Christiano (founder of the Alignment Research Center, and a member of OpenAI's board since September) opened this year's [Hinton Lectures](https://80000hours.org/podcast/episodes/paul-christiano-hinton-lectures/) with this:[^christiano]
 
-> I'm worried that unchecked development could lead to systems that are just generally smarter than people and that people cannot really control.
+> I'm going to start with the most important sentence: I think there is a high risk of an AI takeover within the next three years.
+>
+> What I mean by an AI takeover is a situation where there are AI systems pursuing goals, and those systems call the shots in the same sense that humans today call the shots in what happens on Earth — and where if, say, you or me or Donald Trump wanted to stop them, they would be as ineffective as if you or me was trying to stop the US military.
+>
+> I think this is a terrible situation. I think it's reasonably likely many people would die during that transition, or that many people would die shortly thereafter if we were unable to maintain a habitable environment. Even if we don't die, I think a takeover is the end of human sovereignty and self-determination, and is something we should be working incredibly hard to avoid.
 
-He warned that letting AI drive its own improvement could mean "creating, you know—you could call it a species of machine that we just cannot compete with." His conclusion: "We must establish a stopping point."
+And Jakub Pachocki, OpenAI's chief scientist, [told MIT Technology Review](https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point/) this week:
 
-Over the summer, many of the world's leading economists signed the "[We Must Act Now](https://wemustactnow.ai)" statement, which urges economists, policymakers and tech leaders to prepare for an economic transformation "larger than the Industrial Revolution".  While the Industrial Revolution was indisputably beneficial, it was equally disruptive.
+> I'm worried that unchecked development could lead to systems that are just generally smarter than people and that people cannot really control. ... This could lead to essentially creating, you know—you could call it a species of machine that we just cannot compete with.
+
+His conclusion:
+
+> We must establish a stopping point.
 
 Over 1,300 lab employees [called for](https://pacingthefrontier.com) the development of technology to enable pacing the frontier (I agree that this is a [very important problem](https://canaryinstitute.ai/blog/most-important-problem/), and is what I'm focused on right now). Earlier this week, Brad Smith of Microsoft [wrote](https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/):
 
 > AI must remain under human control. Yet in 2026, AI systems have defied instructions, AI-enabled cyberattacks have penetrated and taken down services and experts warn that frontier model capabilities may soon outpace effective human oversight. Put simply, technology is moving faster than our collective ability to keep the public safe.
 
-And way back in 2023, the heads of all the major labs (including Altman, Hassabis, Amodei), as well as Geoff Hinton (who received the [Nobel Prize](https://www.nobelprize.org/prizes/physics/2024/press-release/) for his work in developing AI) all signed the [Statement on AI Risk](https://safe.ai/work/statement-on-ai-risk), which reads:
+And way back in 2023, the heads of all the major AI labs (including Altman, Hassabis, Amodei), as well as Geoff Hinton (who received the [Nobel Prize](https://www.nobelprize.org/prizes/physics/2024/press-release/) for his work in developing AI) all signed the [Statement on AI Risk](https://safe.ai/work/statement-on-ai-risk), which reads:
 
 > Mitigating the risk of extinction from AI should be a global priority alongside other societal-scale risks such as pandemics and nuclear war.
 
@@ -76,6 +87,8 @@ We can't hedge against every possible outcome; most of us don't have the time, e
 > This is the first point to be made: and the first action to be taken is to pull ourselves together. If we are all going to be destroyed by an atomic bomb, let that bomb when it comes find us doing sensible and human things—praying, working, teaching, reading, listening to music, bathing the children, playing tennis, chatting to our friends over a pint and a game of darts—not huddled together like frightened sheep and thinking about bombs. They may break our bodies (a microbe can do that) but they need not dominate our minds.
 
 I think this is good advice; we should spend these days as we would spend all of them: accepting that there are forces beyond our control, and choosing to hug our children, kiss our spouses, and cherish the moments that we have.
+
+*Updated December 11, 2026: rearranged the "not overreacting" section and added Christiano's comments.*
 
 [^pantry]: Photo from the Federal Civil Defense Administration, Region I, "Information and Publications Maine, 1957," Civil Defense Photographs, Record Group 304, National Archives at Boston ([NAID 81225148](https://catalog.archives.gov/id/81225148)), which lists its use as unrestricted. Cropped.
 
@@ -118,6 +131,8 @@ I think this is good advice; we should spend these days as we would spend all of
 [^harris]: Edouard Harris and Jeremie Harris, ["Personal resilience for the AI age"](https://aiendgame.com/p/personal-resilience-for-the-ai-age), a preparedness document they say they have circulated among friends, family and colleagues since April 2026. They describe frontier-lab employees "now taking measures" like those in the guide.
 
 [^wsj]: The Wall Street Journal reported in September 2026 that some of Anthropic's earliest employees told an industry colleague they were considering buying land in remote parts of the US to relocate to if AI goes awry. ([Wall Street Journal](https://www.wsj.com/tech/ai/ai-safety-effective-altruism-anthropic-164b9d05))
+
+[^christiano]: Paul Christiano, "AI alignment: What's working and what's not," the Hinton Lectures 2026, Night 1, Metro Toronto Convention Centre, November 9, 2026 ([lecture page](https://aisfoundation.ai/hinton-lectures-2026)). Quoted from the edited transcript published by 80,000 Hours ([80,000 Hours podcast](https://80000hours.org/podcast/episodes/paul-christiano-hinton-lectures/)); the unedited lecture is also [on YouTube](https://www.youtube.com/watch?v=-Ef0ocEoBCs). Christiano says he speaks for himself, not for the OpenAI Foundation or its board.
 
 [^lewis]: C. S. Lewis, "On Living in an Atomic Age," *Informed Reading* 6 (1948), 78–84; collected in *Present Concerns*, ed. Walter Hooper (Harcourt Brace Jovanovich, 1986), 73–80. The "..." marks one omitted paragraph. ([excerpt reprinted by The Gospel Coalition](https://www.thegospelcoalition.org/article/cs-lewis-coronavirus/))
 
