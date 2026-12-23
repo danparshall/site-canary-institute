@@ -19,6 +19,31 @@ test('game theory deck PDF is served', async ({ request }) => {
   expect(response.headers()['content-type']).toContain('application/pdf');
 });
 
+for (const deck of ['compute-verification', 'game-theory']) {
+  test(`${deck}: talk track follows the slide, and N hides it`, async ({ page }) => {
+    await page.goto(`slides/${deck}/index.html`);
+    const panel = page.getByRole('complementary', { name: 'Talk track' });
+    await expect(panel).toBeVisible();
+    const first = await panel.innerText();
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(() => panel.innerText()).not.toBe(first);
+    await page.keyboard.press('n');
+    await expect(panel).toBeHidden();
+  });
+
+  for (const viewport of [{ width: 1280, height: 720 }, { width: 390, height: 844 }]) {
+    test(`${deck}: talk track does not cover the slide at ${viewport.width}px`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await page.goto(`slides/${deck}/index.html`);
+      const panel = (await page.getByRole('complementary', { name: 'Talk track' }).boundingBox())!;
+      const slide = (await page.locator('.slide.active').boundingBox())!;
+      const beside = slide.x + slide.width <= panel.x + 1;
+      const above = slide.y + slide.height <= panel.y + 1;
+      expect(beside || above).toBe(true);
+    });
+  }
+}
+
 for (const path of ['slides/index.html', 'slides/game-theory/index.html']) {
   test(`/${path} passes accessibility checks`, async ({ page }) => {
     await page.goto(path);

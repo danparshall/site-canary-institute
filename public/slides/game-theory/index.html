@@ -436,5 +436,84 @@ section.slide { position: relative; width: 1920px; height: 1080px; overflow: hid
   setTimeout(function () { document.getElementById('present-hint').style.opacity = 0; }, 4000);
 })();
 </script>
+<!-- talk-tracks:start (generated; edit the .md, not this) -->
+<style>
+#talk-track { display: none; }
+@media screen {
+  body .slide { left: var(--stage-x, 50%); top: var(--stage-y, 50%); }
+  #talk-track { position: fixed; right: 0; bottom: 0; overflow-y: auto; box-sizing: border-box;
+    padding: 28px 28px 48px; background: #FAFAF8; color: #363636; z-index: 5;
+    font: 17px/1.55 'Source Serif 4', Georgia, serif; }
+  #talk-track.shown { display: block; }
+  #talk-track h2 { margin: 0 0 14px; font: 600 12px Helvetica, Arial, sans-serif;
+    letter-spacing: 0.14em; text-transform: uppercase; color: #436058; }
+  #talk-track p { margin: 0 0 14px; font-size: inherit; line-height: inherit; color: inherit; }
+  #talk-track code { font-size: 0.88em; overflow-wrap: anywhere; }
+  #talk-track .keys { margin-top: 24px; font: 12px Helvetica, Arial, sans-serif; color: #436058; }
+}
+</style>
+<aside id="talk-track" aria-label="Talk track" tabindex="0">
+<h2>Talk track</h2>
+<div class="track" data-slide="1" hidden>
+<p>We often use the analogy of &quot;Arms control for AI&quot;, so what I've done is carry over the game theory from arms-inspections, and apply it to the AI scenario.  By default, an arms race such as AI is a &quot;Prisoner's Dilemma&quot; (in which we would both be better off pausing, but neither can be sure the other will, so we both race).</p>
+</div>
+<div class="track" data-slide="2" hidden>
+<p>But verification can change the game structure from PD into &quot;Stag Hunt&quot;, because I can confirm that you will pause, and you can confirm that I'll pause, we can both stop without risk.  The dot represents a player who thinks that there's a 12% chance of catastrophe, and that the cost of that catastrophe would be ~10x as bad as building first.  Even though their beliefs about AI haven't changed, in the second panel they're able to coordinate a pause, because verification changed the game itself.</p>
+</div>
+<div class="track" data-slide="3" hidden>
+<p>I can't tell you what a country thinks AI is worth, or how much a penalty would hurt. I can tell you the odds of getting caught, so that's the number a treaty should set.</p>
+</div>
+<div class="track" data-slide="4" hidden>
+<p>You can count plutonium next year and it'll still be there. A training run leaves behind some logs and a file you can copy, so you have to catch it while it's happening.  This forces an evader into an awkward decision: if they start trying to evade now, they'll have more time overall.  But the model that they can build will be less useful, because they'll lock in an architecture which might become obsolete in the future.</p>
+</div>
+<div class="track" data-slide="5" hidden>
+<p>Real chips make honest mistakes, so any treaty has to forgive a few failed checks. If my chips are better than the treaty assumes, I can hide cheating inside that allowance, and checking more often won't close the gap.</p>
+</div>
+<div class="track" data-slide="6" hidden>
+<p>One of the important parameters is &quot;how quickly you catch someone who starts to evade&quot;, and that in turn depends heavily on the difference between the 'allowed' failure rate and the true failure rate.  That difference is the compute an evader could truly be using.  By setting the size of the replays small and frequent, it reduces the stock of calculation that can be generated before discovery.</p>
+</div>
+<p class="keys">N hides this panel &middot; F for fullscreen, slides only</p>
+</aside>
+<script>
+(function () {
+  var panel = document.getElementById('talk-track');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var tracks = panel.querySelectorAll('.track');
+  var root = document.documentElement.style;
+  var wanted = true;
+  function layout() {
+    var w = window.innerWidth, h = window.innerHeight;
+    var shown = wanted && !document.fullscreenElement;
+    var beside = w > h * 1.2;
+    var pw = shown && beside ? Math.min(Math.max(w * 0.27, 280), 460) : 0;
+    var ph = shown && !beside ? h - Math.min(w * 9 / 16, h * 0.6) : 0;
+    panel.classList.toggle('shown', shown);
+    panel.style.width = beside ? pw + 'px' : '100%';
+    panel.style.height = beside ? '100%' : ph + 'px';
+    var active = document.querySelector('.slide.active');
+    root.setProperty('--fit', Math.min((w - pw) / active.offsetWidth, (h - ph) / active.offsetHeight));
+    root.setProperty('--stage-x', (w - pw) / 2 + 'px');
+    root.setProperty('--stage-y', (h - ph) / 2 + 'px');
+  }
+  function sync() {
+    slides.forEach(function (s, j) { tracks[j].hidden = !s.classList.contains('active'); });
+    panel.scrollTop = 0;
+  }
+  slides.forEach(function (s) {
+    new MutationObserver(sync).observe(s, { attributes: true, attributeFilter: ['class'] });
+  });
+  panel.addEventListener('click', function (e) { e.stopPropagation(); });
+  panel.addEventListener('keydown', function (e) {
+    if (/^(ArrowUp|ArrowDown|PageUp|PageDown| )$/.test(e.key)) e.stopPropagation();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'n' || e.key === 'N') { wanted = !wanted; layout(); }
+  });
+  window.addEventListener('resize', layout);
+  document.addEventListener('fullscreenchange', layout);
+  sync(); layout();
+})();
+</script>
+<!-- talk-tracks:end -->
 </body>
 </html>

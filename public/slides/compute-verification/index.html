@@ -1139,5 +1139,112 @@
   setTimeout(function () { document.getElementById('present-hint').style.opacity = 0; }, 4000);
 })();
 </script>
+<!-- talk-tracks:start (generated; edit the .md, not this) -->
+<style>
+#talk-track { display: none; }
+@media screen {
+  body .slide { left: var(--stage-x, 50%); top: var(--stage-y, 50%); }
+  #talk-track { position: fixed; right: 0; bottom: 0; overflow-y: auto; box-sizing: border-box;
+    padding: 28px 28px 48px; background: #FAFAF8; color: #363636; z-index: 5;
+    font: 17px/1.55 'Source Serif 4', Georgia, serif; }
+  #talk-track.shown { display: block; }
+  #talk-track h2 { margin: 0 0 14px; font: 600 12px Helvetica, Arial, sans-serif;
+    letter-spacing: 0.14em; text-transform: uppercase; color: #436058; }
+  #talk-track p { margin: 0 0 14px; font-size: inherit; line-height: inherit; color: inherit; }
+  #talk-track code { font-size: 0.88em; overflow-wrap: anywhere; }
+  #talk-track .keys { margin-top: 24px; font: 12px Helvetica, Arial, sans-serif; color: #436058; }
+}
+</style>
+<aside id="talk-track" aria-label="Talk track" tabindex="0">
+<h2>Talk track</h2>
+<div class="track" data-slide="1" hidden>
+<p>The first part of this session is a talk which is partly informative, partly a pitch to get you involved.  The second half will be a brainstorming / Q&amp;A session.</p>
+</div>
+<div class="track" data-slide="2" hidden>
+<p>If you and I sign a treaty and neither of us can check, we've each just made a wish. Verification is what turns the wish into a deal.</p>
+</div>
+<div class="track" data-slide="3" hidden>
+<p>This is INCREDIBLY small; You could fit the whole full-time field in one classroom. That's scary, but it also means a newcomer can get to the frontier in a couple of weeks.</p>
+</div>
+<div class="track" data-slide="4" hidden>
+<p>You <em>can</em> make a deal with someone whom you don't trust, if you have a way to <em>verify</em> what they've done.  We did this during the Cold War; for years there were American inspectors outside of a Soviet missile factory, and Soviet inspectors outside of a factory in Utah.</p>
+</div>
+<div class="track" data-slide="5" hidden>
+<p>AI is, like nuclear power, a &quot;dual use&quot; technology, meaning it can be used for great good or great evil.  We'd like to gain the <em>benefits</em> of AI, like we do with nuclear power. But we want to make sure we don't produce the analogue of nuclear bombs.  Fortunately the AI supply chain is incredibly narrow, and only a few companies produce almost everything.  That in turn means it's possible to check things like the IAEA does with nuclear material.</p>
+</div>
+<div class="track" data-slide="6" hidden>
+<p>Nobody is going to spend five calm years negotiating this. It'll be a few frantic weeks, and we'll reach for whatever is already on the shelf.  We need options in place as quickly as we can, so that when something <em>does</em> happen, we have the technical means to check it.</p>
+</div>
+<div class="track" data-slide="7" hidden>
+<p>You'd think we could just put a monitoring chip in every datacenter. But whoever made that chip could have hidden something in it, and right now nobody can prove they didn't.
+The NSA has a reputation for being very, very sneaky; so does Chinese intelligence. So it's going to be very, very hard for us to agree on a chip that we both trust, because neither side could ever be sure that the other side hadn't snuck something in.
+But now I'll walk you through a simplified version of how one party (the Operator), could have a data center which they could <em>prove</em> was abiding by a treaty to the other party (called the Verifier).</p>
+</div>
+<div class="track" data-slide="8" hidden>
+<p>So don't use a chip at all. A beamsplitter splits the light that comes into the datacenter via fiber-optic cable.  That piece of glass is the boundary between the two sides, so your side never has to touch mine, and vice-versa.  Because that boundary is literally glass, I call this approach the Glass Perimeter.  The Verifier has a machine that makes a hash (signature) of every piece of data that comes in.  The only thing it's allowed to send home is a message that says &quot;this prompt id 543 had hash <code>0xD34DB33F</code>&quot;.  And actually the Verifier's hasher can't send it <em>directly</em> home, it has to hand it to the datacenter's Operator to send home; the Operator can hash the message on its own to confirm that the <em>only</em> thing in the hasher's message home is the prompt id and the hash value.  Because that's the only thing leaving the building, the Operator can be sure that no secrets have been stolen.</p>
+</div>
+<div class="track" data-slide="9" hidden>
+<p>The Verifier's HQ can then send a request saying, &quot;We want to audit prompt 543&quot;.  In that case the Operator has to produce a copy of the model weights and the prompt, and pass them into a physically isolated &quot;auditing environment&quot; within the datacenter.  At that point the Verifier can run basically any checks they'd like in order to test that the response abided by the terms of the treaty. That might be &quot;no chemical or biological warfare, no information about how to improve AI training methods&quot;, whatever the parties agree on.  But the ONLY thing that the Verifier is allowed to send back is a (cryptographically signed) message saying &quot;Prompt 543 did abide by treaty&quot;.  That also has to get returned home via the Operator, so they can still be sure that none of their secrets are being stolen.</p>
+</div>
+<div class="track" data-slide="10" hidden>
+<p>It turns out you don't have to audit literally every prompt/response that goes in or out of the datacenter.  As long as you can audit 300 per day, you can be sure that the rate of cheating is less than 1% per day.  But if the Operator is only cheating with one-hundredth of their resources, that's a win.</p>
+</div>
+<div class="track" data-slide="11" hidden>
+<p>I don't want to oversell this: taps only cover the sites you know about, and replaying training is a much bigger job than replaying a chat response. But what's left on the list is engineering.</p>
+<p>Currently this doesn't exist, although we think we're very close.  The remaining work seems to mostly be engineering, in that we need to improve tech we already have (rather than make scientific breakthroughs and create new tech).   We have done it at small scale for inference, but are not yet sure if it can be done for training.
+[EDIT: since this talk was given, we have indeed found that it should be possible during training as well]</p>
+</div>
+<div class="track" data-slide="12" hidden>
+<p>If Americans design the whole thing and hand it to Beijing, they'll assume there's a backdoor, and in their shoes so would we. So we debug it at home, and we bring Chinese researchers in from the start.</p>
+</div>
+<div class="track" data-slide="13" hidden>
+<p>If you do optics, networking, cryptography, or treaty law, there's an open problem here for you. In most fields six months makes you a beginner; here it makes you a noticeable share of the workforce.</p>
+</div>
+<div class="track" data-slide="14" hidden>
+<p>When the Titanic called for help, the Carpathia turned and ran through the ice at full speed, without knowing if she'd get there in time. Is this enough? I can't be sure, but by God I'm going to try.</p>
+</div>
+<p class="keys">N hides this panel &middot; F for fullscreen, slides only</p>
+</aside>
+<script>
+(function () {
+  var panel = document.getElementById('talk-track');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var tracks = panel.querySelectorAll('.track');
+  var root = document.documentElement.style;
+  var wanted = true;
+  function layout() {
+    var w = window.innerWidth, h = window.innerHeight;
+    var shown = wanted && !document.fullscreenElement;
+    var beside = w > h * 1.2;
+    var pw = shown && beside ? Math.min(Math.max(w * 0.27, 280), 460) : 0;
+    var ph = shown && !beside ? h - Math.min(w * 9 / 16, h * 0.6) : 0;
+    panel.classList.toggle('shown', shown);
+    panel.style.width = beside ? pw + 'px' : '100%';
+    panel.style.height = beside ? '100%' : ph + 'px';
+    var active = document.querySelector('.slide.active');
+    root.setProperty('--fit', Math.min((w - pw) / active.offsetWidth, (h - ph) / active.offsetHeight));
+    root.setProperty('--stage-x', (w - pw) / 2 + 'px');
+    root.setProperty('--stage-y', (h - ph) / 2 + 'px');
+  }
+  function sync() {
+    slides.forEach(function (s, j) { tracks[j].hidden = !s.classList.contains('active'); });
+    panel.scrollTop = 0;
+  }
+  slides.forEach(function (s) {
+    new MutationObserver(sync).observe(s, { attributes: true, attributeFilter: ['class'] });
+  });
+  panel.addEventListener('click', function (e) { e.stopPropagation(); });
+  panel.addEventListener('keydown', function (e) {
+    if (/^(ArrowUp|ArrowDown|PageUp|PageDown| )$/.test(e.key)) e.stopPropagation();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'n' || e.key === 'N') { wanted = !wanted; layout(); }
+  });
+  window.addEventListener('resize', layout);
+  document.addEventListener('fullscreenchange', layout);
+  sync(); layout();
+})();
+</script>
+<!-- talk-tracks:end -->
 </body>
 </html>
