@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name="robots" content="noindex">
+<title>equipment-13 Building checking hardware when rivals distrust each other&#x27;s chips</title>
+<style>
+:root { --bg:#fbfaf7; --fg:#1c1c1a; --muted:#66655f; --rule:#e3e1d9; --panel:#f3f1ea; --link:#7a4f00;
+  --Posed:#e6e4de; --Analyzed:#d5e1fa; --Started:#fbe9ad; --Done:#c9ecd6; --Failed:#f6cfc8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#151513; --fg:#e7e5de; --muted:#9c9a91;
+  --rule:#34332e; --panel:#1f1e1b; --link:#e2a94a; --Posed:#3b3a36; --Analyzed:#22385f; --Started:#4f3f0c;
+  --Done:#174428; --Failed:#5c241c; } }
+:root[data-theme="dark"] { --bg:#151513; --fg:#e7e5de; --muted:#9c9a91; --rule:#34332e; --panel:#1f1e1b; --link:#e2a94a;
+  --Posed:#3b3a36; --Analyzed:#22385f; --Started:#4f3f0c; --Done:#174428; --Failed:#5c241c; }
+* { box-sizing:border-box; }
+html { background:var(--bg); }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width:68rem; margin:0 auto; padding:2rem 16px 5rem; }
+h1 { font-size:1.9rem; line-height:1.2; margin:0 0 1rem; }
+h2 { font-size:1.3rem; margin:2.6rem 0 .8rem; padding-top:1.2rem; border-top:2px solid var(--rule); }
+h2 .count { font-size:.85rem; font-weight:400; color:var(--muted); margin-left:.4rem; }
+h4 { font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:1.1rem 0 .4rem; }
+header p { max-width:46rem; }
+a { color:var(--link); }
+code { font-size:.85em; background:var(--panel); padding:0 .25em; border-radius:3px; }
+.note, .flag, .top, .permalink { color:var(--muted); font-size:.88rem; }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; }
+th, td { text-align:left; vertical-align:top; padding:.45rem .55rem; border-bottom:1px solid var(--rule); }
+th { font-size:.78rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); font-weight:600; }
+td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+td.zero { color:var(--muted); opacity:.55; }
+.tag { display:inline-block; font-size:.78rem; font-weight:650; padding:.15em .6em; border-radius:4px;
+  white-space:nowrap; }
+.s-Posed { background:var(--Posed); } .s-Analyzed { background:var(--Analyzed); }
+.s-Started { background:var(--Started); } .s-Done { background:var(--Done); } .s-Failed { background:var(--Failed); }
+td.st { font-weight:650; font-size:.85rem; white-space:nowrap; }
+.overview th[class^="s-"] { color:var(--fg); text-align:right; }
+.legend { background:var(--panel); border-radius:8px; padding:.9rem 1.1rem; margin:1.4rem 0; }
+.legend ul { list-style:none; padding:0; margin:.6rem 0 0; display:grid; gap:.35rem; }
+.legend .disclaimer { margin:0; font-size:.93rem; }
+.overview td:first-child { min-width:14rem; }
+.overview tfoot td { font-weight:650; border-bottom:none; }
+.barcell { width:22%; min-width:8rem; }
+.bar { display:flex; height:.8rem; border-radius:4px; overflow:hidden; background:var(--rule); }
+.params { margin:1.2rem 0; } .params summary { cursor:pointer; font-weight:600; }
+.controls { display:flex; gap:.5rem; margin:1.5rem 0 0; }
+button { font:inherit; font-size:.85rem; padding:.3rem .8rem; border:1px solid var(--rule); border-radius:6px;
+  background:var(--panel); color:var(--fg); cursor:pointer; }
+table.problems td.pid, td.sqid { white-space:nowrap; font-variant-numeric:tabular-nums; font-weight:600; }
+td.sqid { font-weight:400; font-size:.8rem; color:var(--muted); }
+.ptitle { display:block; font-weight:600; }
+tr.summary { cursor:pointer; }
+tr.summary:hover td, tbody.open tr.summary td { background:var(--panel); }
+tr.summary td.pid::before { content:"▸ "; color:var(--muted); }
+tbody.open tr.summary td.pid::before { content:"▾ "; }
+html.js tr.detail { display:none; }
+html.js tbody.open tr.detail { display:table-row; }
+tr.detail > td { background:var(--panel); padding:.2rem 1rem 1rem 2rem; }
+.detail-body { max-width:52rem; }
+.statement { margin:.8rem 0 .4rem; }
+.scope { margin:.3rem 0; }
+blockquote.evidence { margin:.4rem 0 .6rem; padding:.3rem .9rem; border-left:3px solid var(--rule); font-style:italic; }
+blockquote.evidence footer { font-style:normal; font-size:.85rem; color:var(--muted); margin-top:.25rem; }
+ul.posed { padding-left:1.1rem; margin:.2rem 0; }
+table.subq { font-size:.92rem; background:var(--bg); }
+td.report { color:var(--muted); font-size:.85rem; min-width:9rem; }
+ul.docs li { margin:.2rem 0; }
+footer.gen { margin-top:3rem; color:var(--muted); font-size:.85rem; }
+main.detail-page { max-width:52rem; }
+.crumb { font-size:.9rem; margin-bottom:1rem; }
+h1 .pid { color:var(--muted); font-variant-numeric:tabular-nums; }
+.question { font-size:1.1rem; font-weight:600; }
+main.detail-page h2 { font-size:1.1rem; margin:2rem 0 .6rem; padding-top:.8rem; }
+h3.for { font-size:.95rem; font-weight:600; margin:1.2rem 0 .3rem; }
+.label { background:var(--panel); border-radius:8px; padding:.7rem 1rem; font-size:.9rem; }
+ul.related { padding-left:1.1rem; } ul.related li { margin:.5rem 0; }
+q.found { display:block; font-style:italic; margin:.2rem 0; }
+.also { display:block; color:var(--muted); font-size:.85rem; }
+@media (max-width:640px) { th.barcell, td.barcell { display:none; } tr.detail > td { padding-left:.8rem; }
+  .overview td:first-child { min-width:9rem; } }
+
+.detail-body h3 { font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:1.1rem 0 .4rem; }
+details.area { border-top:2px solid var(--rule); padding:.9rem 0; scroll-margin-top:1rem; }
+details.area > summary { cursor:pointer; }
+details.area > summary h2 { display:inline; border:0; margin:0; padding:0; }
+table.levels { width:auto; margin:.8rem 0 1.2rem; }
+table.levels th { color:var(--fg); }
+.mark { background:var(--Analyzed); }
+.overview th { vertical-align:bottom; }
+td.marks { color:var(--muted); font-size:.85rem; min-width:9rem; }
+.why, .by { display:block; color:var(--muted); font-size:.88rem; }
+@media (max-width:640px) { th.marks, td.marks, table.problems .num { display:none; } }
+</style>
+</head>
+<body>
+<main class='detail-page'>
+<nav class='crumb' aria-label='Back'><a href='../index.html#area-monitoring-equipment'>← Trustworthy monitoring equipment and facilities</a></nav>
+<header><h1><span class='pid'>equipment-13</span> Building checking hardware when rivals distrust each other&#x27;s chips</h1>
+<p class='statement'>Whoever makes a device could plant a backdoor, so each side may distrust the other&#x27;s chips. One source tentatively suggests no credibly neutral hardware exists for the US and China in the near term. Three decades of nuclear arms control research failed to produce mutually trusted electronics beyond simple designs. One answer is redundancy: each party supplies its own device, and a result counts only when the devices agree. This works only if they share no weaknesses, and it is unclear how to secure the alarm sent when they disagree. Other ideas are reprogrammable or purpose-built chips, older second-hand hardware, and test jobs that catch compromised machines. The smallest set of hardware that must be trusted is not settled.</p></header>
+<h2>What progress would look like</h2><p>A checking computer or tap built from both sides&#x27; devices, including its alarm channel, is tested against a planted backdoor.</p>
+<h2>Status</h2><p class='scope'><span class='tag s-Analyzed'>Analyzed</span> Cankaya (2026) and Aarne and Petrie (2025) design systems in which each side supplies its own device and results are compared. No version with truly different hardware and a secure alarm has been tested against a planted backdoor.</p>
+<h2>Bears on</h2><p><span class='tag mark'>tooling</span></p>
+<h2>Raised in: read first</h2><ul class='related'>
+<li>Towards neutral, safe, mutually-trusted compute <span class='by'>Mühlhäuser, 2026, community discussion paper</span></li>
+<li><a href='https://www.lesswrong.com/posts/fgvmKqRGvBteKeDoc/a-system-overview-for-near-term-low-trust-ai-compute'>A System Overview for Near-Term, Low-Trust AI Compute Verification</a> <span class='by'>Cankaya, 2026</span></li>
+</ul>
+<h2>Also raised in</h2><ul class='related'>
+<li><a href='https://arxiv.org/abs/2506.15100'>Flexible Hardware-Enabled Guarantees, Part III: International Security Applications</a> <span class='by'>Aarne, Petrie, 2025</span></li>
+<li><a href='https://arxiv.org/abs/2506.15867'>Mechanisms to Verify International Agreements About AI Development</a> <span class='by'>Scher, Thiergart, 2024</span></li>
+<li>Near-term Verification Workshop <span class='by'>Petrie, 2026, community discussion paper</span></li>
+<li><a href='https://projects.aisecurity.forum/'>Requests for Discussion on AI infrastructure security and AI verification</a> <span class='by'>AI Security Forum, 2025</span></li>
+<li>Research Priorities for AI Compute Verification <span class='by'>Petrie, 2026, community discussion paper</span></li>
+<li><a href='https://aigi.ox.ac.uk/publications/verification-for-international-ai-governance/'>Verification for International AI Governance</a> <span class='by'>Harack, Trager, … Awad et al., 2025</span></li>
+</ul>
+<h2>Related problems</h2><ul class='related'>
+<li><a href='declared-07.html'>Reproducing work on hardware different from the operator&#x27;s</a> <span class='why'>If work can be reproduced on different chips, each rival can check with hardware it trusts and need not rely on the other&#x27;s chips.</span></li>
+<li><a href='declared-10.html'>Cryptographic proofs of AI computation cheap and exact enough to use</a> <span class='why'>Affordable cryptographic proofs would reduce the need for checking hardware that rivals both trust, which is itself hard to build.</span></li>
+<li><a href='readiness-04.html'>Getting governments, AI companies and rival states working on verification early</a> <span class='why'>Checking hardware that rivals both accept probably needs experts from each side involved early, and joint experiments would show which designs each side is willing to trust.</span></li>
+<li><a href='trusted-04.html'>Producing chips under mutual oversight without exposing trade secrets</a> <span class='why'>Making chips under joint oversight and comparing devices supplied by each side are alternative ways around distrust of the other&#x27;s chip makers.</span></li>
+<li><a href='trusted-07.html'>Designing security processors that rival parties can all trust</a> <span class='why'>A security processor that every rival trusts would reduce the need for duplicate devices from each side; without one, duplication matters more.</span></li>
+<li><a href='trusted-01.html'>Showing that a chip has no hidden backdoor</a> <span class='why'>If no chip can be shown free of backdoors, rivals must build checking equipment that stays reliable even when some of its chips are compromised.</span></li>
+</ul>
+<h2>Related work from other fields</h2><p class='label'>AI models matched these papers to the problem from their titles and abstracts; nobody has checked them by hand. A paper listed here does not mean that its authors work on AI, or have seen this page.</p><ul class='related'>
+<li><a href='https://doi.org/10.48550/arxiv.2609.25624'>Accelerating the Mitigation of LLM Inference Nondeterminism Across GPU Architectures</a> <span class='by'>Liam Cooper, Shinnung Jeong, Hyeran Jeon, Jeffrey Young, Hyesoon Kim, 2026</span></li>
+<li><a href='https://doi.org/10.1145/3389360'>Algorithms for Efficient Reproducible Floating Point Summation</a> <span class='by'>Willow Ahrens, James Demmel, Hong Diep Nguyen, 2020</span></li>
+<li><a href='https://arxiv.org/html/2610.05458'>Measuring and Reducing Cross-Vendor Mismatch in Language Models</a> <span class='by'>Erland Hilman Fuadi, Chong Tian, Xiaosong Ma, Qirong Ho, 2026</span></li>
+<li><a href='https://arxiv.org/abs/2209.03125'>SAGE: Software-based Attestation for GPU Execution</a> <span class='by'>Andrei Ivanov, Benjamin Rothenberger, Arnaud Dethise, Marco Canini, Torsten Hoefler, Adrian Perrig, 2022</span></li>
+</ul>
+<footer class='gen'><p>A draft written by AI models. Corrections are welcome: <a href='https://github.com/danparshall/verification-field/issues'>open an issue on GitHub</a> and give the id equipment-13.</p></footer>
+</main>
+</body>
+</html>

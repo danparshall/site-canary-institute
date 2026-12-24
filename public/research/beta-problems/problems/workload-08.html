@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name="robots" content="noindex">
+<title>workload-08 Building on-chip meters that count computing</title>
+<style>
+:root { --bg:#fbfaf7; --fg:#1c1c1a; --muted:#66655f; --rule:#e3e1d9; --panel:#f3f1ea; --link:#7a4f00;
+  --Posed:#e6e4de; --Analyzed:#d5e1fa; --Started:#fbe9ad; --Done:#c9ecd6; --Failed:#f6cfc8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#151513; --fg:#e7e5de; --muted:#9c9a91;
+  --rule:#34332e; --panel:#1f1e1b; --link:#e2a94a; --Posed:#3b3a36; --Analyzed:#22385f; --Started:#4f3f0c;
+  --Done:#174428; --Failed:#5c241c; } }
+:root[data-theme="dark"] { --bg:#151513; --fg:#e7e5de; --muted:#9c9a91; --rule:#34332e; --panel:#1f1e1b; --link:#e2a94a;
+  --Posed:#3b3a36; --Analyzed:#22385f; --Started:#4f3f0c; --Done:#174428; --Failed:#5c241c; }
+* { box-sizing:border-box; }
+html { background:var(--bg); }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width:68rem; margin:0 auto; padding:2rem 16px 5rem; }
+h1 { font-size:1.9rem; line-height:1.2; margin:0 0 1rem; }
+h2 { font-size:1.3rem; margin:2.6rem 0 .8rem; padding-top:1.2rem; border-top:2px solid var(--rule); }
+h2 .count { font-size:.85rem; font-weight:400; color:var(--muted); margin-left:.4rem; }
+h4 { font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:1.1rem 0 .4rem; }
+header p { max-width:46rem; }
+a { color:var(--link); }
+code { font-size:.85em; background:var(--panel); padding:0 .25em; border-radius:3px; }
+.note, .flag, .top, .permalink { color:var(--muted); font-size:.88rem; }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; }
+th, td { text-align:left; vertical-align:top; padding:.45rem .55rem; border-bottom:1px solid var(--rule); }
+th { font-size:.78rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); font-weight:600; }
+td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+td.zero { color:var(--muted); opacity:.55; }
+.tag { display:inline-block; font-size:.78rem; font-weight:650; padding:.15em .6em; border-radius:4px;
+  white-space:nowrap; }
+.s-Posed { background:var(--Posed); } .s-Analyzed { background:var(--Analyzed); }
+.s-Started { background:var(--Started); } .s-Done { background:var(--Done); } .s-Failed { background:var(--Failed); }
+td.st { font-weight:650; font-size:.85rem; white-space:nowrap; }
+.overview th[class^="s-"] { color:var(--fg); text-align:right; }
+.legend { background:var(--panel); border-radius:8px; padding:.9rem 1.1rem; margin:1.4rem 0; }
+.legend ul { list-style:none; padding:0; margin:.6rem 0 0; display:grid; gap:.35rem; }
+.legend .disclaimer { margin:0; font-size:.93rem; }
+.overview td:first-child { min-width:14rem; }
+.overview tfoot td { font-weight:650; border-bottom:none; }
+.barcell { width:22%; min-width:8rem; }
+.bar { display:flex; height:.8rem; border-radius:4px; overflow:hidden; background:var(--rule); }
+.params { margin:1.2rem 0; } .params summary { cursor:pointer; font-weight:600; }
+.controls { display:flex; gap:.5rem; margin:1.5rem 0 0; }
+button { font:inherit; font-size:.85rem; padding:.3rem .8rem; border:1px solid var(--rule); border-radius:6px;
+  background:var(--panel); color:var(--fg); cursor:pointer; }
+table.problems td.pid, td.sqid { white-space:nowrap; font-variant-numeric:tabular-nums; font-weight:600; }
+td.sqid { font-weight:400; font-size:.8rem; color:var(--muted); }
+.ptitle { display:block; font-weight:600; }
+tr.summary { cursor:pointer; }
+tr.summary:hover td, tbody.open tr.summary td { background:var(--panel); }
+tr.summary td.pid::before { content:"▸ "; color:var(--muted); }
+tbody.open tr.summary td.pid::before { content:"▾ "; }
+html.js tr.detail { display:none; }
+html.js tbody.open tr.detail { display:table-row; }
+tr.detail > td { background:var(--panel); padding:.2rem 1rem 1rem 2rem; }
+.detail-body { max-width:52rem; }
+.statement { margin:.8rem 0 .4rem; }
+.scope { margin:.3rem 0; }
+blockquote.evidence { margin:.4rem 0 .6rem; padding:.3rem .9rem; border-left:3px solid var(--rule); font-style:italic; }
+blockquote.evidence footer { font-style:normal; font-size:.85rem; color:var(--muted); margin-top:.25rem; }
+ul.posed { padding-left:1.1rem; margin:.2rem 0; }
+table.subq { font-size:.92rem; background:var(--bg); }
+td.report { color:var(--muted); font-size:.85rem; min-width:9rem; }
+ul.docs li { margin:.2rem 0; }
+footer.gen { margin-top:3rem; color:var(--muted); font-size:.85rem; }
+main.detail-page { max-width:52rem; }
+.crumb { font-size:.9rem; margin-bottom:1rem; }
+h1 .pid { color:var(--muted); font-variant-numeric:tabular-nums; }
+.question { font-size:1.1rem; font-weight:600; }
+main.detail-page h2 { font-size:1.1rem; margin:2rem 0 .6rem; padding-top:.8rem; }
+h3.for { font-size:.95rem; font-weight:600; margin:1.2rem 0 .3rem; }
+.label { background:var(--panel); border-radius:8px; padding:.7rem 1rem; font-size:.9rem; }
+ul.related { padding-left:1.1rem; } ul.related li { margin:.5rem 0; }
+q.found { display:block; font-style:italic; margin:.2rem 0; }
+.also { display:block; color:var(--muted); font-size:.85rem; }
+@media (max-width:640px) { th.barcell, td.barcell { display:none; } tr.detail > td { padding-left:.8rem; }
+  .overview td:first-child { min-width:9rem; } }
+
+.detail-body h3 { font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:1.1rem 0 .4rem; }
+details.area { border-top:2px solid var(--rule); padding:.9rem 0; scroll-margin-top:1rem; }
+details.area > summary { cursor:pointer; }
+details.area > summary h2 { display:inline; border:0; margin:0; padding:0; }
+table.levels { width:auto; margin:.8rem 0 1.2rem; }
+table.levels th { color:var(--fg); }
+.mark { background:var(--Analyzed); }
+.overview th { vertical-align:bottom; }
+td.marks { color:var(--muted); font-size:.85rem; min-width:9rem; }
+.why, .by { display:block; color:var(--muted); font-size:.88rem; }
+@media (max-width:640px) { th.marks, td.marks, table.problems .num { display:none; } }
+</style>
+</head>
+<body>
+<main class='detail-page'>
+<nav class='crumb' aria-label='Back'><a href='../index.html#area-workload-kind'>← Kind and amount of computing</a></nav>
+<header><h1><span class='pid'>workload-08</span> Building on-chip meters that count computing</h1>
+<p class='statement'>A chip could carry counters that record how much work it does. That would give a verifier a figure that does not depend on the operator&#x27;s report. One source finds no working prototypes and expects years of development by leading chip firms. It is an open question what to count: options include arithmetic operations of any number format, and the volume of memory transfers. If integer arithmetic is left out, work could shift to it uncounted. The cost in chip area and power of backup counters is unknown, as is how to handle honest resets after a repair. One source suggests existing counters for cooperative domestic use and stronger enclosed processors where more assurance is needed.</p></header>
+<h2>What progress would look like</h2><p>A working prototype meter whose totals match an independent measurement within a stated error, with its area and power cost reported.</p>
+<h2>Status</h2><p class='scope'><span class='tag s-Analyzed'>Analyzed</span> Kulp et al. (2024) design a meter based on existing chip counters, with protections against tampering. Ansari (2026) finds no working prototype, so accuracy, chip area and power cost remain unmeasured.</p>
+<h2>Bears on</h2><p><span class='tag mark'>correctness</span></p><p class='note'>What is declared: activity.</p>
+<h2>Raised in: read first</h2><ul class='related'>
+<li><a href='https://arxiv.org/abs/2604.04712'>Hardware-Level Governance of AI Compute: A Feasibility Taxonomy</a> <span class='by'>Ansari, 2026</span></li>
+<li><a href='https://projects.aisecurity.forum/'>Requests for Discussion on AI infrastructure security and AI verification</a> <span class='by'>AI Security Forum, 2025</span></li>
+<li><a href='https://www.rand.org/pubs/working_papers/WRA3056-1.html'>Hardware-Enabled Governance Mechanisms</a> <span class='by'>Kulp et al., 2024</span></li>
+</ul>
+<h2>Related problems</h2><ul class='related'>
+<li><a href='workload-07.html'>Estimating operations performed from power, chip-hours and other outside measurements</a> <span class='why'>Outside measurement and counters built into chips are two routes to the same figure; better outside estimates would make new chip features less urgent.</span></li>
+<li><a href='workload-10.html'>A standard way to count training computing</a> <span class='why'>Designers of a chip meter must know which operations to count, and an agreed counting standard should reflect what a meter can actually record.</span></li>
+<li><a href='controls-18.html'>Getting governments and chip makers to develop and adopt controls</a> <span class='why'>Computing meters must be built into chips by their makers, so they will not exist without government and industry backing for such features.</span></li>
+<li><a href='controls-09.html'>Designing chip operating licences that owners cannot cheat or evade</a> <span class='why'>A licence that allows a chip a set amount of use needs a reliable count of that use, and shares the question of what to count.</span></li>
+</ul>
+<footer class='gen'><p>A draft written by AI models. Corrections are welcome: <a href='https://github.com/danparshall/verification-field/issues'>open an issue on GitHub</a> and give the id workload-08.</p></footer>
+</main>
+</body>
+</html>

@@ -1,6 +1,6 @@
 // Astro integration that adds the site header to standalone HTML pages under
 // public/. Those pages are copied verbatim from other repos (the open-problem
-// list and the stampede widget are rendered in danparshall/verification), so
+// list, its beta and the stampede widget are rendered in danparshall/verification), so
 // they skip the Astro layout. The header is added when the page is served in
 // dev and when the build is written to dist/, never to the files in public/,
 // which stay byte-identical to their renders.
@@ -9,7 +9,7 @@ import { join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { navLinks } from './nav-links.mjs';
 
-const STATIC_PAGE_DIRS = ['research/open-problems', 'research/stampede'];
+const STATIC_PAGE_DIRS = ['research/open-problems', 'research/stampede', 'research/beta-problems'];
 const MARKER = 'data-canary-site-header';
 
 // Mirrors Nav.astro's styles. Colours are fixed (the site has no dark mode)

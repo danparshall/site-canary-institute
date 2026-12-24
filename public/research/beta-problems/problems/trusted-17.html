@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name="robots" content="noindex">
+<title>trusted-17 Signed reports covering everything from firmware to the running model</title>
+<style>
+:root { --bg:#fbfaf7; --fg:#1c1c1a; --muted:#66655f; --rule:#e3e1d9; --panel:#f3f1ea; --link:#7a4f00;
+  --Posed:#e6e4de; --Analyzed:#d5e1fa; --Started:#fbe9ad; --Done:#c9ecd6; --Failed:#f6cfc8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#151513; --fg:#e7e5de; --muted:#9c9a91;
+  --rule:#34332e; --panel:#1f1e1b; --link:#e2a94a; --Posed:#3b3a36; --Analyzed:#22385f; --Started:#4f3f0c;
+  --Done:#174428; --Failed:#5c241c; } }
+:root[data-theme="dark"] { --bg:#151513; --fg:#e7e5de; --muted:#9c9a91; --rule:#34332e; --panel:#1f1e1b; --link:#e2a94a;
+  --Posed:#3b3a36; --Analyzed:#22385f; --Started:#4f3f0c; --Done:#174428; --Failed:#5c241c; }
+* { box-sizing:border-box; }
+html { background:var(--bg); }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width:68rem; margin:0 auto; padding:2rem 16px 5rem; }
+h1 { font-size:1.9rem; line-height:1.2; margin:0 0 1rem; }
+h2 { font-size:1.3rem; margin:2.6rem 0 .8rem; padding-top:1.2rem; border-top:2px solid var(--rule); }
+h2 .count { font-size:.85rem; font-weight:400; color:var(--muted); margin-left:.4rem; }
+h4 { font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:1.1rem 0 .4rem; }
+header p { max-width:46rem; }
+a { color:var(--link); }
+code { font-size:.85em; background:var(--panel); padding:0 .25em; border-radius:3px; }
+.note, .flag, .top, .permalink { color:var(--muted); font-size:.88rem; }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; }
+th, td { text-align:left; vertical-align:top; padding:.45rem .55rem; border-bottom:1px solid var(--rule); }
+th { font-size:.78rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); font-weight:600; }
+td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+td.zero { color:var(--muted); opacity:.55; }
+.tag { display:inline-block; font-size:.78rem; font-weight:650; padding:.15em .6em; border-radius:4px;
+  white-space:nowrap; }
+.s-Posed { background:var(--Posed); } .s-Analyzed { background:var(--Analyzed); }
+.s-Started { background:var(--Started); } .s-Done { background:var(--Done); } .s-Failed { background:var(--Failed); }
+td.st { font-weight:650; font-size:.85rem; white-space:nowrap; }
+.overview th[class^="s-"] { color:var(--fg); text-align:right; }
+.legend { background:var(--panel); border-radius:8px; padding:.9rem 1.1rem; margin:1.4rem 0; }
+.legend ul { list-style:none; padding:0; margin:.6rem 0 0; display:grid; gap:.35rem; }
+.legend .disclaimer { margin:0; font-size:.93rem; }
+.overview td:first-child { min-width:14rem; }
+.overview tfoot td { font-weight:650; border-bottom:none; }
+.barcell { width:22%; min-width:8rem; }
+.bar { display:flex; height:.8rem; border-radius:4px; overflow:hidden; background:var(--rule); }
+.params { margin:1.2rem 0; } .params summary { cursor:pointer; font-weight:600; }
+.controls { display:flex; gap:.5rem; margin:1.5rem 0 0; }
+button { font:inherit; font-size:.85rem; padding:.3rem .8rem; border:1px solid var(--rule); border-radius:6px;
+  background:var(--panel); color:var(--fg); cursor:pointer; }
+table.problems td.pid, td.sqid { white-space:nowrap; font-variant-numeric:tabular-nums; font-weight:600; }
+td.sqid { font-weight:400; font-size:.8rem; color:var(--muted); }
+.ptitle { display:block; font-weight:600; }
+tr.summary { cursor:pointer; }
+tr.summary:hover td, tbody.open tr.summary td { background:var(--panel); }
+tr.summary td.pid::before { content:"▸ "; color:var(--muted); }
+tbody.open tr.summary td.pid::before { content:"▾ "; }
+html.js tr.detail { display:none; }
+html.js tbody.open tr.detail { display:table-row; }
+tr.detail > td { background:var(--panel); padding:.2rem 1rem 1rem 2rem; }
+.detail-body { max-width:52rem; }
+.statement { margin:.8rem 0 .4rem; }
+.scope { margin:.3rem 0; }
+blockquote.evidence { margin:.4rem 0 .6rem; padding:.3rem .9rem; border-left:3px solid var(--rule); font-style:italic; }
+blockquote.evidence footer { font-style:normal; font-size:.85rem; color:var(--muted); margin-top:.25rem; }
+ul.posed { padding-left:1.1rem; margin:.2rem 0; }
+table.subq { font-size:.92rem; background:var(--bg); }
+td.report { color:var(--muted); font-size:.85rem; min-width:9rem; }
+ul.docs li { margin:.2rem 0; }
+footer.gen { margin-top:3rem; color:var(--muted); font-size:.85rem; }
+main.detail-page { max-width:52rem; }
+.crumb { font-size:.9rem; margin-bottom:1rem; }
+h1 .pid { color:var(--muted); font-variant-numeric:tabular-nums; }
+.question { font-size:1.1rem; font-weight:600; }
+main.detail-page h2 { font-size:1.1rem; margin:2rem 0 .6rem; padding-top:.8rem; }
+h3.for { font-size:.95rem; font-weight:600; margin:1.2rem 0 .3rem; }
+.label { background:var(--panel); border-radius:8px; padding:.7rem 1rem; font-size:.9rem; }
+ul.related { padding-left:1.1rem; } ul.related li { margin:.5rem 0; }
+q.found { display:block; font-style:italic; margin:.2rem 0; }
+.also { display:block; color:var(--muted); font-size:.85rem; }
+@media (max-width:640px) { th.barcell, td.barcell { display:none; } tr.detail > td { padding-left:.8rem; }
+  .overview td:first-child { min-width:9rem; } }
+
+.detail-body h3 { font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:1.1rem 0 .4rem; }
+details.area { border-top:2px solid var(--rule); padding:.9rem 0; scroll-margin-top:1rem; }
+details.area > summary { cursor:pointer; }
+details.area > summary h2 { display:inline; border:0; margin:0; padding:0; }
+table.levels { width:auto; margin:.8rem 0 1.2rem; }
+table.levels th { color:var(--fg); }
+.mark { background:var(--Analyzed); }
+.overview th { vertical-align:bottom; }
+td.marks { color:var(--muted); font-size:.85rem; min-width:9rem; }
+.why, .by { display:block; color:var(--muted); font-size:.88rem; }
+@media (max-width:640px) { th.marks, td.marks, table.problems .num { display:none; } }
+</style>
+</head>
+<body>
+<main class='detail-page'>
+<nav class='crumb' aria-label='Back'><a href='../index.html#area-trusted-chips'>← Trustworthy chips, firmware and attestation</a></nav>
+<header><h1><span class='pid'>trusted-17</span> Signed reports covering everything from firmware to the running model</h1>
+<p class='statement'>A verifier wants a signed report that covers everything relevant on a chip: its identity, firmware, operating system, libraries, data and model. Current reports for protected virtual machines with GPUs stop at the firmware layers. One source says adding the model&#x27;s identity is easy; others point to missing firmware and to closed AI software and hardware. Reports must keep working through firmware updates and across large deployments. They should also be complete, so that a party cannot delete the certificate of a workload it wants to hide.</p></header>
+<h2>What progress would look like</h2><p>An outside party checks a report covering firmware through model identity on an AI server, and detects a deleted workload certificate.</p>
+<h2>Status</h2><p class='scope'><span class='tag s-Started'>Started</span> Gu et al. (2025) examined the startup chain and signed reports of Nvidia&#x27;s H100, and Chuang et al. (2026) showed that such reports can be relayed from another machine. Coverage up to model identity, and detecting deleted workload certificates, remain undemonstrated.</p>
+<h2>Bears on</h2><p><span class='tag mark'>correctness</span> <span class='tag mark'>completeness (declared)</span> <span class='tag mark'>tooling</span></p><p class='note'>What is declared: activity.</p>
+<h2>Raised in: read first</h2><ul class='related'>
+<li><a href='https://arxiv.org/abs/2407.14981'>Open Problems in Technical AI Governance</a> <span class='by'>Reuel, Bucknall et al., 2025</span></li>
+<li><a href='https://arxiv.org/abs/2607.26069'>AI Security Priorities: A Field-Wide Agenda</a> <span class='by'>Gekker, Nevo et al., 2026</span></li>
+<li><a href='https://arxiv.org/abs/2507.15916'>Verifying International Agreements on AI: Six Layers of Verification for Rules on Large-Scale AI Development and Deployment</a> <span class='by'>Baker, Kulp, Marks, Brundage, Heim, 2025</span></li>
+</ul>
+<h2>Also raised in</h2><ul class='related'>
+<li><a href='https://www.rand.org/pubs/working_papers/WRA3056-1.html'>Hardware-Enabled Governance Mechanisms</a> <span class='by'>Kulp et al., 2024</span></li>
+<li>Near-term Verification Workshop <span class='by'>Petrie, 2026, community discussion paper</span></li>
+<li><a href='https://www.cnas.org/publications/reports/secure-governable-chips'>Secure, Governable Chips</a> <span class='by'>Aarne, Fist, Withers, 2024</span></li>
+<li><a href='https://arxiv.org/abs/2606.28694'>Verifying Restrictions on Frontier AI Research</a> <span class='by'>Scher, 2026</span></li>
+<li><a href='https://arxiv.org/abs/2303.11341'>What Does It Take to Catch a Chinchilla? Verifying Rules on Large-Scale Neural Network Training via Compute Monitoring</a> <span class='by'>Shavit, 2023</span></li>
+</ul>
+<h2>Related problems</h2><ul class='related'>
+<li><a href='models-04.html'>Proving the model in use is the one that was tested</a> <span class='why'>Signed reports that cover the running model, as well as the firmware, are a main way to prove that the model in use is the one tested.</span></li>
+<li><a href='controls-22.html'>Deciding which workloads, code and models should be approved</a> <span class='why'>A signed report shows what is running, but someone must decide which code and models are approved before the report can show compliance.</span></li>
+<li><a href='controls-04.html'>Making hardware refuse work outside an approved list or plan</a> <span class='why'>Hardware that refuses unapproved work must first identify everything loaded on it, which is also what a complete signed report would show to outsiders.</span></li>
+<li><a href='declared-14.html'>Showing from records that the declared or required code actually ran</a> <span class='why'>A signed report of what was loaded does not show what was then computed, so both kinds of evidence are needed to confirm the declared work.</span></li>
+</ul>
+<h2>Related work from other fields</h2><p class='label'>AI models matched these papers to the problem from their titles and abstracts; nobody has checked them by hand. A paper listed here does not mean that its authors work on AI, or have seen this page.</p><ul class='related'>
+<li><a href='https://doi.org/10.1145/3460120.3484532'>On the TOCTOU Problem in Remote Attestation</a> <span class='by'>Ivan De Oliveira Nunes, Sashidhar Jakkamsetti, Norrathep Rattanavipanon, Gene Tsudik, 2021</span></li>
+<li><a href='https://doi.org/10.1109/iccad45719.2019.8942118'>PURE: Using Verified Remote Attestation to Obtain Proofs of Update, Reset and Erasure in low-End Embedded Systems</a> <span class='by'>Ivan de Oliveira Nunes, Karim Eldefrawy, Norrathep Rattanavipanon, Gene Tsudik, 2019</span></li>
+<li><a href='https://arxiv.org/abs/2209.03125'>SAGE: Software-based Attestation for GPU Execution</a> <span class='by'>Andrei Ivanov, Benjamin Rothenberger, Arnaud Dethise, Marco Canini, Torsten Hoefler, Adrian Perrig, 2022</span></li>
+</ul>
+<footer class='gen'><p>A draft written by AI models. Corrections are welcome: <a href='https://github.com/danparshall/verification-field/issues'>open an issue on GitHub</a> and give the id trusted-17.</p></footer>
+</main>
+</body>
+</html>

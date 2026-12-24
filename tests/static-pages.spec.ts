@@ -21,6 +21,16 @@ const staticPages = [
     dist: 'research/stampede/index.html',
     h1: /When should we pause\?/,
   },
+  {
+    path: 'research/beta-problems/',
+    dist: 'research/beta-problems/index.html',
+    h1: /Open problems in verifying AI agreements/,
+  },
+  {
+    path: 'research/beta-problems/problems/supply-01.html',
+    dist: 'research/beta-problems/problems/supply-01.html',
+    h1: /supply-01/,
+  },
 ];
 
 const nav = [
