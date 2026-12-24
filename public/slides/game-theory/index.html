@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Game theory of compute verification | The Canary Institute</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+  --ivory: #F6F3EA;
+  --paper: #FFFFFF;
+  --ink: #14211F;
+  --body: #3F4744;
+  --muted: #5E625F;
+  --teal: #1A4A44;
+  --teal-light: #CFE0DC;
+  --rule: #D9D4C7;
+}
+
+section {
+  padding: 128px 128px 160px;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: 'Source Serif 4', Georgia, serif;
+  display: flex;
+  flex-direction: column;
+}
+
+.eyebrow {
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin: 0 0 16px;
+}
+
+h2 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ink);
+  margin: 0 0 40px;
+}
+
+.row {
+  display: flex;
+  gap: 56px;
+  align-items: flex-start;
+}
+
+.text {
+  width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.text p {
+  font-size: 30px;
+  line-height: 1.35;
+  color: var(--body);
+  margin: 0;
+}
+
+.text .rulebox {
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--teal);
+  background: var(--paper);
+  border-left: 6px solid var(--teal);
+  padding: 16px 24px;
+}
+
+.text .small {
+  font-size: 24px;
+  color: var(--muted);
+}
+
+.fig {
+  width: 1008px;
+  background: var(--paper);
+  border-radius: 12px;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fig img {
+  width: 952px;
+  height: 500px;
+  object-fit: contain;
+}
+
+.cap {
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 24px;
+  line-height: 1.3;
+  color: var(--muted);
+  margin: 0;
+}
+
+.foot {
+  position: absolute;
+  left: 128px;
+  bottom: 64px;
+  width: 1200px;
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 24px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.pagenum {
+  position: absolute;
+  right: 128px;
+  bottom: 64px;
+  width: 200px;
+  text-align: right;
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 24px;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* cover */
+.cover h1 {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 96px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ink);
+  margin: 120px 0 32px;
+  width: 1500px;
+}
+
+.cover .sub {
+  font-size: 40px;
+  font-style: italic;
+  line-height: 1.3;
+  color: var(--body);
+  margin: 0 0 56px;
+  width: 1300px;
+}
+
+.cover .byline {
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 30px;
+  color: var(--ink);
+  margin: 0;
+  padding-top: 24px;
+  border-top: 2px solid var(--teal);
+  width: 900px;
+}
+
+.cover .logos {
+  position: absolute;
+  right: 128px;
+  bottom: 64px;
+  width: 300px;
+  display: flex;
+  gap: 40px;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.cover .logos img {
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
+}
+
+/* statement slide */
+.statement {
+  background: var(--teal);
+  color: var(--ivory);
+}
+
+.statement .eyebrow {
+  color: var(--teal-light);
+}
+
+.statement h2 {
+  color: var(--ivory);
+}
+
+.cards {
+  display: flex;
+  gap: 32px;
+}
+
+.card {
+  flex: 1;
+  background: #21564F;
+  border-radius: 12px;
+  padding: 32px;
+}
+
+.card h3 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ivory);
+  margin: 0 0 16px;
+}
+
+.card p {
+  font-size: 30px;
+  line-height: 1.35;
+  color: var(--teal-light);
+  margin: 0;
+}
+
+.statement .then {
+  font-size: 30px;
+  line-height: 1.35;
+  color: var(--ivory);
+  margin: 40px 0 0;
+}
+
+.statement .open {
+  position: absolute;
+  left: 128px;
+  bottom: 64px;
+  width: 1380px;
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 24px;
+  line-height: 1.35;
+  color: var(--teal-light);
+  margin: 0;
+}
+
+.statement .qr {
+  position: absolute;
+  right: 128px;
+  bottom: 64px;
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  background: var(--paper);
+  border-radius: 8px;
+}
+
+/* motion: text then figure, on arrival */
+.text {
+  animation: rise 0.5s ease-out both;
+}
+
+.fig {
+  animation: fadein 0.6s ease-out 0.25s both;
+}
+
+.card {
+  animation: rise 0.5s ease-out both;
+}
+
+.card:nth-child(2) { animation-delay: 0.15s; }
+.card:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+@keyframes fadein {
+  from { opacity: 0; }
+}
+
+* { box-sizing: border-box; }
+@page { size: 20in 11.25in; margin: 0; }
+body { margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+section.slide { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+@media screen {
+  html, body { height: 100%; overflow: hidden; background: #000; }
+  section.slide { display: none; position: fixed; left: 50%; top: 50%;
+    transform: translate(-50%, -50%) scale(var(--fit, 1)); transform-origin: center center; }
+  section.slide.active { display: flex; }
+  #present-hint { position: fixed; bottom: 10px; right: 14px; color: #fff; background: #14211F; padding: 4px 8px;
+    font: 12px Helvetica, Arial, sans-serif; letter-spacing: 0.08em; transition: opacity 1s; z-index: 10; }
+}
+@media print {
+  #present-hint { display: none; }
+  section.slide { break-after: page; break-inside: avoid; }
+  section.slide:last-of-type { break-after: auto; }
+  .text, .fig, .card { animation: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="cover" class="slide cover">
+<p class="eyebrow">FASR · ERA Cambridge · Preliminary results</p>
+<h1>Game theory of compute verification</h1>
+<p class="sub">How a treaty makes cheating irrational, and the one place where more inspection stops helping.</p>
+<p class="byline"><b>Dan Parshall</b>, Canary Institute</p>
+<div class="logos">
+<img src="images/logo-canary.png" alt="Canary Institute logo">
+<img src="images/logo-era.png" alt="ERA Cambridge logo">
+</div>
+</section>
+
+<section id="pause" class="slide content">
+<p class="eyebrow">1 · Why verify</p>
+<h2>Verification makes a pause rational</h2>
+<div class="row">
+<div class="text">
+<p>Two states each choose: pause under a treaty, or build. Rushing makes loss of control more likely.</p>
+<p><b>Without verification</b>, a state that pauses can be cheated and left behind, so both rush. The marked point sits in the red “stampede” region.</p>
+<p><b>With verification</b>, a cheat is caught early and answered. The same point moves into “cooperate if trusted”: pausing becomes the best reply.</p>
+</div>
+<div class="fig">
+<img src="images/stampede-pair.png" alt="Two maps of hazard against cost of catastrophe. Without verification the marked point is in the red stampede region; with verification it is in the blue cooperate-if-trusted region.">
+<p class="cap">Two-state build/pause game after Papenhausen (2026), with the head-start contest of Roussel et al. (2026). Verification catches a cheat 9 times in 10.</p>
+</div>
+</div>
+<p class="foot">Dan Parshall · Canary Institute · preliminary results</p>
+<p class="pagenum">1</p>
+</section>
+
+<section id="deter" class="slide content">
+<p class="eyebrow">2 · How much inspection</p>
+<h2>Only the chance of being caught can be measured</h2>
+<div class="row">
+<div class="text">
+<p class="rulebox">Cheat if P(caught) &lt; gain ÷ (gain + penalty)</p>
+<p>Gain and penalty are political. The chance of being caught is the one term both sides can test and agree on.</p>
+<p>Design to the IAEA’s high level, a 90% chance of catching: it deters an operator whose gain is up to 9 times its penalty (our working value). On a 1 GW campus (13,241 SQ a year), about <b>83 re-runs a day</b> reach it for 1 SQ of cheating.</p>
+<p class="small">If the gain arrives only with a finished model, re-runs grow with the logarithm of the gain. If every SQ is worth something, they grow in proportion to it.</p>
+</div>
+<div class="fig">
+<img src="images/deterrence-map.png" alt="Deterrence map: the boundary ln(1 + d/b) separates falsification pays (below) from legal behaviour is induced (above). At d/b = 9 the boundary meets the 90% detection line, about 83 checks a day on a 1 GW campus.">
+<p class="cap">Avenhaus &amp; Canty (1996); Asharov &amp; Orlandi (2012). A check (re-run) re-executes one logged training step. SQ = 1e24 FLOP (MIRI draft treaty). Assumes honest steps never fail: slide 4 removes that.</p>
+</div>
+</div>
+<p class="foot">Dan Parshall · Canary Institute · preliminary results</p>
+<p class="pagenum">2</p>
+</section>
+
+<section id="plutonium" class="slide content">
+<p class="eyebrow">3 · What changes for compute</p>
+<h2>Compute is not plutonium</h2>
+<div class="row">
+<div class="text">
+<p>A “significant quantity” is 8 kg of plutonium, or 1e24 FLOP of training compute.</p>
+<p><b>Plutonium is a stock.</b> It can be counted later. <b>Compute is a flow:</b> once the run is over, only logs and checkpoints remain.</p>
+<p>Finished compute loses value as algorithms improve, and a model can be copied. So the inspector has to catch the run while it happens, not count a stockpile afterwards.</p>
+</div>
+<div class="fig">
+<img src="images/value-against-age.png" alt="Value against months since the compute was done: a covert checkpoint halves every 8 months, plutonium stays flat, tritium declines slowly, and what one new chip-hour achieves doubles every 8 months.">
+<p class="cap">Illustrative: the 8-month halving assumes algorithms double what a chip-hour achieves every 8 months. Significant quantities: IAEA Safeguards Glossary; MIRI draft treaty (Scher et al. 2025).</p>
+</div>
+</div>
+<p class="foot">Dan Parshall · Canary Institute · preliminary results</p>
+<p class="pagenum">3</p>
+</section>
+
+<section id="failures" class="slide content">
+<p class="eyebrow">4 · Where sampling stops helping</p>
+<h2>Honest failures leave room for covert compute</h2>
+<div class="row">
+<div class="text">
+<p>Real chips fail: at least 1.5 in 10,000 training steps of one Gemini 2.5 run. So the treaty must permit some failed re-runs.</p>
+<p>If an operator’s honest chips fail less often than the agreed rate, covert steps hide in the gap, and <b>more re-runs do not close it</b>.</p>
+<p>Agreed rate 3 in 10,000: at least <b>0.33 SQ</b> per campus each month, however many re-runs. At 300 re-runs a day, ten campuses over two years: 87–96 SQ, <b>about 9% of a 1e27 FLOP run</b>. At 1 in 1,000: 28%.</p>
+</div>
+<div class="fig">
+<img src="images/honest-failures.png" alt="Covert compute the operator keeps against re-runs each day. If honest chips fail at the agreed rate it falls steadily; at half the agreed rate it levels off near 0.17 SQ a month; if they never fail it levels off at 0.33 SQ a month.">
+<p class="cap">1 GW campus; each re-run is one step of 3.9e19 FLOP (Llama 3 405B); 90% chance of catching; 1% false-alarm design. From the report’s tested code.</p>
+</div>
+</div>
+<p class="foot">Dan Parshall · Canary Institute · preliminary results</p>
+<p class="pagenum">4</p>
+</section>
+
+<section id="design" class="slide statement">
+<p class="eyebrow">5 · What the treaty needs</p>
+<h2>Keep the agreed failure rate at 3 in 10,000 or below</h2>
+<div class="cards">
+<div class="card">
+<h3>Re-run small items</h3>
+<p>About one published training step (~4e19 FLOP). At 1e21 FLOP, hardware faults alone would usually exceed the agreed rate.</p>
+</div>
+<div class="card">
+<h3>Let the inspector see its own losses</h3>
+<p>Steps whose data capture failed are set aside. Unseen, lost frames alone can fail up to about 4 in 10,000 steps.</p>
+</div>
+<div class="card">
+<h3>Measure honest failures independently</h3>
+<p>Each side tests chips itself; no one takes the operator’s word. Every failure counts, whatever the claimed cause.</p>
+</div>
+</div>
+<p class="then">Then set the limit for each datacenter and check the total: ten campuses over two years stay near 9% of a 1e27 FLOP run, about the most a treaty could tolerate.</p>
+<p class="open">Open: the real gain and penalty (working value 9, matching the IAEA’s 90% level) · a test over short periods to catch a breakout · honest failure rates, measured by each side · the step size of real 1e26–1e27 FLOP runs. Comments welcome: canaryinstitute.ai</p>
+<img class="qr" src="images/qr-canary.png" alt="QR code for canaryinstitute.ai">
+</section>
+
+<div id="present-hint">&larr; &rarr; to move &middot; F for fullscreen</div>
+</main>
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var i = Math.min(Math.max((parseInt(location.hash.slice(1), 10) || 1) - 1, 0), slides.length - 1);
+  function fit() {
+    var k = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    document.documentElement.style.setProperty('--fit', k);
+  }
+  function show(n) {
+    i = Math.min(Math.max(n, 0), slides.length - 1);
+    slides.forEach(function (s, j) { s.classList.toggle('active', j === i); });
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  function fullscreen() {
+    if (document.fullscreenElement) { document.exitFullscreen(); }
+    else { document.documentElement.requestFullscreen(); }
+  }
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ' || k === 'Enter') { show(i + 1); e.preventDefault(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace') { show(i - 1); e.preventDefault(); }
+    else if (k === 'Home') { show(0); }
+    else if (k === 'End') { show(slides.length - 1); }
+    else if (k === 'f' || k === 'F') { fullscreen(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('a')) return;
+    show(e.clientX < window.innerWidth / 3 ? i - 1 : i + 1);
+  });
+  window.addEventListener('resize', fit);
+  fit(); show(i);
+  setTimeout(function () { document.getElementById('present-hint').style.opacity = 0; }, 4000);
+})();
+</script>
+<!-- talk-tracks:start (generated; edit the .md, not this) -->
+<style>
+#talk-track { display: none; }
+@media screen {
+  body .slide { left: var(--stage-x, 50%); top: var(--stage-y, 50%); }
+  #talk-track { position: fixed; right: 0; bottom: 0; overflow-y: auto; box-sizing: border-box;
+    padding: 28px 28px 48px; background: #FAFAF8; color: #363636; z-index: 5;
+    font: 17px/1.55 'Source Serif 4', Georgia, serif; }
+  #talk-track.shown { display: block; }
+  #talk-track h2 { margin: 0 0 14px; font: 600 12px Helvetica, Arial, sans-serif;
+    letter-spacing: 0.14em; text-transform: uppercase; color: #436058; }
+  #talk-track p { margin: 0 0 14px; font-size: inherit; line-height: inherit; color: inherit; }
+  #talk-track code { font-size: 0.88em; overflow-wrap: anywhere; }
+  #talk-track .keys { margin-top: 24px; font: 12px Helvetica, Arial, sans-serif; color: #436058; }
+}
+</style>
+<aside id="talk-track" aria-label="Talk track" tabindex="0">
+<h2>Talk track</h2>
+<div class="track" data-slide="1" hidden>
+<p>We often use the analogy of &quot;Arms control for AI&quot;, so what I've done is carry over the game theory from arms-inspections, and apply it to the AI scenario.  By default, an arms race such as AI is a &quot;Prisoner's Dilemma&quot; (in which we would both be better off pausing, but neither can be sure the other will, so we both race).</p>
+</div>
+<div class="track" data-slide="2" hidden>
+<p>But verification can change the game structure from PD into &quot;Stag Hunt&quot;, because I can confirm that you will pause, and you can confirm that I'll pause, we can both stop without risk.  The dot represents a player who thinks that there's a 12% chance of catastrophe, and that the cost of that catastrophe would be ~7x as bad as building first is good.  Even though their beliefs about AI haven't changed, in the second panel they're able to coordinate a pause, because verification changed the game itself.</p>
+</div>
+<div class="track" data-slide="3" hidden>
+<p>I can't tell you what a country thinks AI is worth, or how much a penalty would hurt. I can tell you the odds of getting caught, so that's the number a treaty should set.</p>
+</div>
+<div class="track" data-slide="4" hidden>
+<p>You can count plutonium next year and it'll still be there. A training run leaves behind some logs and a file you can copy, so you have to catch it while it's happening.  This forces an evader into an awkward decision: if they start trying to evade now, they'll have more time overall.  But the model that they can build will be less useful, because they'll lock in an architecture which might become obsolete in the future.</p>
+</div>
+<div class="track" data-slide="5" hidden>
+<p>Real chips make honest mistakes, so any treaty has to forgive a few failed checks. If my chips are better than the treaty assumes, I can hide cheating inside that allowance, and checking more often won't close the gap.</p>
+</div>
+<div class="track" data-slide="6" hidden>
+<p>One of the important parameters is &quot;how quickly you catch someone who starts to evade&quot;, and that in turn depends heavily on the difference between the 'allowed' failure rate and the true failure rate.  That difference is the compute an evader could truly be using.  By setting the size of the replays small and frequent, it reduces the stock of calculation that can be generated before discovery.</p>
+</div>
+<p class="keys">N hides this panel &middot; F for fullscreen, slides only</p>
+</aside>
+<script>
+(function () {
+  var panel = document.getElementById('talk-track');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var tracks = panel.querySelectorAll('.track');
+  var root = document.documentElement.style;
+  var wanted = true;
+  function layout() {
+    var w = window.innerWidth, h = window.innerHeight;
+    var shown = wanted && !document.fullscreenElement;
+    var beside = w > h * 1.2;
+    var pw = shown && beside ? Math.min(Math.max(w * 0.27, 280), 460) : 0;
+    var ph = shown && !beside ? h - Math.min(w * 9 / 16, h * 0.6) : 0;
+    panel.classList.toggle('shown', shown);
+    panel.style.width = beside ? pw + 'px' : '100%';
+    panel.style.height = beside ? '100%' : ph + 'px';
+    var active = document.querySelector('.slide.active');
+    root.setProperty('--fit', Math.min((w - pw) / active.offsetWidth, (h - ph) / active.offsetHeight));
+    root.setProperty('--stage-x', (w - pw) / 2 + 'px');
+    root.setProperty('--stage-y', (h - ph) / 2 + 'px');
+  }
+  function sync() {
+    slides.forEach(function (s, j) { tracks[j].hidden = !s.classList.contains('active'); });
+    panel.scrollTop = 0;
+  }
+  slides.forEach(function (s) {
+    new MutationObserver(sync).observe(s, { attributes: true, attributeFilter: ['class'] });
+  });
+  panel.addEventListener('click', function (e) { e.stopPropagation(); });
+  panel.addEventListener('keydown', function (e) {
+    if (/^(ArrowUp|ArrowDown|PageUp|PageDown| )$/.test(e.key)) e.stopPropagation();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'n' || e.key === 'N') { wanted = !wanted; layout(); }
+  });
+  window.addEventListener('resize', layout);
+  document.addEventListener('fullscreenchange', layout);
+  sync(); layout();
+})();
+</script>
+<!-- talk-tracks:end -->
+</body>
+</html>
