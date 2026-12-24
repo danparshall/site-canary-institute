@@ -19,7 +19,7 @@ test('game theory deck PDF is served', async ({ request }) => {
   expect(response.headers()['content-type']).toContain('application/pdf');
 });
 
-for (const deck of ['compute-verification', 'game-theory']) {
+for (const deck of ['arms-control', 'compute-verification', 'game-theory']) {
   test(`${deck}: talk track follows the slide, and N hides it`, async ({ page }) => {
     await page.goto(`slides/${deck}/index.html`);
     const panel = page.getByRole('complementary', { name: 'Talk track' });

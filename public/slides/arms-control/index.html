@@ -1058,5 +1058,105 @@
   setTimeout(function () { document.getElementById('present-hint').style.opacity = 0; }, 4000);
 })();
 </script>
+<!-- talk-tracks:start (generated; edit the .md, not this) -->
+<style>
+#talk-track { display: none; }
+@media screen {
+  body .slide { left: var(--stage-x, 50%); top: var(--stage-y, 50%); }
+  #talk-track { position: fixed; right: 0; bottom: 0; overflow-y: auto; box-sizing: border-box;
+    padding: 28px 28px 48px; background: #FAFAF8; color: #363636; z-index: 5;
+    font: 17px/1.55 'Source Serif 4', Georgia, serif; }
+  #talk-track.shown { display: block; }
+  #talk-track h2 { margin: 0 0 14px; font: 600 12px Helvetica, Arial, sans-serif;
+    letter-spacing: 0.14em; text-transform: uppercase; color: #436058; }
+  #talk-track p { margin: 0 0 14px; font-size: inherit; line-height: inherit; color: inherit; }
+  #talk-track code { font-size: 0.88em; overflow-wrap: anywhere; }
+  #talk-track .keys { margin-top: 24px; font: 12px Helvetica, Arial, sans-serif; color: #436058; }
+}
+</style>
+<aside id="talk-track" aria-label="Talk track" tabindex="0">
+<h2>Talk track</h2>
+<div class="track" data-slide="1" hidden>
+<p>We know how to stop an arms race, because we've done it before. This talk is about how we did it, and what it would take to do the same for AI.</p>
+</div>
+<div class="track" data-slide="2" hidden>
+<p>You hear this one constantly. But if it's true, then we're in the nuclear arms race over again: both sides would like to stop, and neither dares to go first. And in an AI race, the only winner is the AI.</p>
+</div>
+<div class="track" data-slide="3" hidden>
+<p>You <em>can</em> make a deal with someone whom you don't trust, if you have a way to <em>verify</em> what they've done. The USA and USSR never trusted each other, and they stopped anyway.</p>
+</div>
+<div class="track" data-slide="4" hidden>
+<p>If you and I sign a treaty and neither of us can check, we've each just made a wish. Verification is what turns the wish into a deal, and it has to answer two questions: did you tell me about everything, and are you using it the way you said you would?</p>
+</div>
+<div class="track" data-slide="5" hidden>
+<p>Fortunately the AI supply chain is incredibly narrow, and only a few companies produce almost everything. That in turn means it's possible to check things like the IAEA does with nuclear material. The hard part is any chips that nobody told us about.</p>
+</div>
+<div class="track" data-slide="6" hidden>
+<p>With a reactor you can add up the energy and look for a gap. With AI, what matters is what the chips actually computed, and no lab is going to open its doors and show you. So how do you check the work without seeing inside?</p>
+</div>
+<div class="track" data-slide="7" hidden>
+<p>We did this during the Cold War; for years there were American inspectors outside of a Soviet missile factory, and Soviet inspectors outside of a factory in Utah. They didn't need to see inside the factory, because they could check what came out of it.</p>
+</div>
+<div class="track" data-slide="8" hidden>
+<p>A beamsplitter splits the light that comes into the datacenter via fiber-optic cable. That piece of glass is the boundary between the two sides, so your side never has to touch mine, and vice-versa. Because that boundary is literally glass, I call this approach the Glass Perimeter. The other party to the treaty (the Verifier) has a machine that makes a hash (signature) of every piece of data that crosses it, and the hash is the only thing it's allowed to send home.</p>
+</div>
+<div class="track" data-slide="9" hidden>
+<p>The Verifier's HQ can then send a request saying, &quot;We want to audit prompt 543&quot;. The datacenter's owner (the Operator) has to pass a copy of the model weights and the prompt into a physically isolated &quot;auditing environment&quot; within the datacenter. At that point the Verifier can run basically any checks they'd like, but the ONLY thing they're allowed to send back is a (cryptographically signed) message saying &quot;Prompt 543 did abide by treaty&quot;.</p>
+</div>
+<div class="track" data-slide="10" hidden>
+<p>It turns out you don't have to audit literally every prompt/response that goes in or out of the datacenter. As long as you can audit 300 per day, you can be sure that the rate of cheating is less than 1% per day. But if the Operator is only cheating with one-hundredth of their resources, that's a win.</p>
+</div>
+<div class="track" data-slide="11" hidden>
+<p>This is INCREDIBLY small; you could fit the whole full-time field in one lecture hall. That's scary, but it also means a newcomer can get to the frontier in a couple of weeks.</p>
+</div>
+<div class="track" data-slide="12" hidden>
+<p>If you do optics, networking, cryptography, or treaty law, there's an open problem here for you. In most fields six months makes you a beginner; here it makes you a noticeable share of the workforce.</p>
+</div>
+<div class="track" data-slide="13" hidden>
+<p>We've stopped an arms race before, with people we didn't trust. We can do it again, if we want to. If any of this grabbed you, email me or scan the code.</p>
+</div>
+<p class="keys">N hides this panel &middot; F for fullscreen, slides only</p>
+</aside>
+<script>
+(function () {
+  var panel = document.getElementById('talk-track');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var tracks = panel.querySelectorAll('.track');
+  var root = document.documentElement.style;
+  var wanted = true;
+  function layout() {
+    var w = window.innerWidth, h = window.innerHeight;
+    var shown = wanted && !document.fullscreenElement;
+    var beside = w > h * 1.2;
+    var pw = shown && beside ? Math.min(Math.max(w * 0.27, 280), 460) : 0;
+    var ph = shown && !beside ? h - Math.min(w * 9 / 16, h * 0.6) : 0;
+    panel.classList.toggle('shown', shown);
+    panel.style.width = beside ? pw + 'px' : '100%';
+    panel.style.height = beside ? '100%' : ph + 'px';
+    var active = document.querySelector('.slide.active');
+    root.setProperty('--fit', Math.min((w - pw) / active.offsetWidth, (h - ph) / active.offsetHeight));
+    root.setProperty('--stage-x', (w - pw) / 2 + 'px');
+    root.setProperty('--stage-y', (h - ph) / 2 + 'px');
+  }
+  function sync() {
+    slides.forEach(function (s, j) { tracks[j].hidden = !s.classList.contains('active'); });
+    panel.scrollTop = 0;
+  }
+  slides.forEach(function (s) {
+    new MutationObserver(sync).observe(s, { attributes: true, attributeFilter: ['class'] });
+  });
+  panel.addEventListener('click', function (e) { e.stopPropagation(); });
+  panel.addEventListener('keydown', function (e) {
+    if (/^(ArrowUp|ArrowDown|PageUp|PageDown| )$/.test(e.key)) e.stopPropagation();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'n' || e.key === 'N') { wanted = !wanted; layout(); }
+  });
+  window.addEventListener('resize', layout);
+  document.addEventListener('fullscreenchange', layout);
+  sync(); layout();
+})();
+</script>
+<!-- talk-tracks:end -->
 </body>
 </html>
