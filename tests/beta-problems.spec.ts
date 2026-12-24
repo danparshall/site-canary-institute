@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
-const pages = ['research/beta-problems/', 'research/beta-problems/how-it-was-made.html', 'research/beta-problems/problems/supply-01.html'];
+const pages = ['research/beta-problems/', 'research/beta-problems/how-it-was-made.html', 'research/beta-problems/references.html', 'research/beta-problems/problems/supply-01.html'];
 
 async function expandAll(page: Page) {
   const button = page.getByRole('button', { name: 'Expand all' });
