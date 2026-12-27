@@ -15,6 +15,7 @@ controls-02,Research Priorities for AI Compute Verification,Petrie,2026,https://
 controls-03,Workshop,J.P.,2026,,community discussion paper,yes
 controls-03,Mechanisms to Verify International Agreements About AI Development,"Scher, Thiergart",2024,https://arxiv.org/abs/2506.15867,,yes
 controls-03,Proposals,R.D.,2026,,community discussion paper,
+controls-03,Research Priorities for AI Compute Verification,Petrie,2026,https://github.com/JamesPetrie/VerificationResearchAgenda,,
 controls-03,What Does It Take to Catch a Chinchilla? Verifying Rules on Large-Scale Neural Network Training via Compute Monitoring,Shavit,2023,https://arxiv.org/abs/2303.11341,,
 controls-04,Verification for International AI Governance,"Harack, Trager, … Awad et al.",2025,https://aigi.ox.ac.uk/publications/verification-for-international-ai-governance/,,yes
 controls-04,Mechanisms to Verify International Agreements About AI Development,"Scher, Thiergart",2024,https://arxiv.org/abs/2506.15867,,yes
@@ -143,6 +144,7 @@ controls-27,"Secure, Governable Chips","Aarne, Fist, Withers",2024,https://www.c
 controls-27,Workshop,J.P.,2026,,community discussion paper,
 covert-03,Verifying International Agreements on AI: Six Layers of Verification for Rules on Large-Scale AI Development and Deployment,"Baker, Kulp, Marks, Brundage, Heim",2025,https://arxiv.org/abs/2507.15916,,yes
 covert-03,How to Catch a GPU,"Koopmanschap, Barten",2026,https://arxiv.org/abs/2607.22619,,yes
+covert-03,Research Priorities for AI Compute Verification,Petrie,2026,https://github.com/JamesPetrie/VerificationResearchAgenda,,
 covert-03,Verification Methods for International AI Agreements,"Wasil, Reed, Miller, Barnett",2024,https://arxiv.org/abs/2408.16074,,
 covert-03,Workshop,J.P.,2026,,community discussion paper,
 covert-06,Workshop,J.P.,2026,,community discussion paper,yes
@@ -163,6 +165,7 @@ covert-10,Nuclear Arms Control Verification and Lessons for AI Treaties,Baker,20
 covert-11,The Compute Verification Post,"Hausenloy, Li",2026,https://firstscattering.com/p/the-compute-verification-post,,yes
 covert-11,Workshop,J.P.,2026,,community discussion paper,yes
 covert-11,Projects,Y.M.,2026,,community discussion paper,yes
+covert-11,Research Priorities for AI Compute Verification,Petrie,2026,https://github.com/JamesPetrie/VerificationResearchAgenda,,
 covert-14,Verification for International AI Governance,"Harack, Trager, … Awad et al.",2025,https://aigi.ox.ac.uk/publications/verification-for-international-ai-governance/,,yes
 covert-14,AI 2040 Plan A — How You Can Help,Amodo,2026,https://amododesign.com/ai-verification/plan-a-recommendations/,,yes
 covert-14,An International Agreement to Prevent the Premature Creation of Artificial Superintelligence,"Scher, Abeyta et al.",2025,https://arxiv.org/abs/2511.10783,,
@@ -199,6 +202,7 @@ declared-02,Covert AI Projects (AI 2040),"Halstead, Larsen",2026,https://ai-2040
 declared-02,Off-chip,"M.B., A.F., D.R., B.H.",2026,,community discussion paper,
 declared-02,Open Problems in Technical AI Governance,"Reuel, Bucknall et al.",2025,https://arxiv.org/abs/2407.14981,,
 declared-02,Requests for Discussion on AI infrastructure security and AI verification,AI Security Forum,2025,https://projects.aisecurity.forum/,,
+declared-02,Research Priorities for AI Compute Verification,Petrie,2026,https://github.com/JamesPetrie/VerificationResearchAgenda,,
 declared-02,Verification SITREP (AI 2040 Plan A),Amodo,2026,https://amododesign.com/ai-verification/plan-a-sitrep/,,
 declared-02,Verification for International AI Governance,"Harack, Trager, … Awad et al.",2025,https://aigi.ox.ac.uk/publications/verification-for-international-ai-governance/,,
 declared-02,Workshop,J.P.,2026,,community discussion paper,
@@ -231,6 +235,7 @@ declared-06,Off-chip,"M.B., A.F., D.R., B.H.",2026,,community discussion paper,
 declared-06,Open Problems in Technical AI Governance,"Reuel, Bucknall et al.",2025,https://arxiv.org/abs/2407.14981,,
 declared-06,Proposals,R.D.,2026,,community discussion paper,
 declared-06,Requests for Discussion on AI infrastructure security and AI verification,AI Security Forum,2025,https://projects.aisecurity.forum/,,
+declared-06,Research Priorities for AI Compute Verification,Petrie,2026,https://github.com/JamesPetrie/VerificationResearchAgenda,,
 declared-06,The Compute Verification Post,"Hausenloy, Li",2026,https://firstscattering.com/p/the-compute-verification-post,,
 declared-06,Verification Plan (AI 2040),Dean,2026,https://ai-2040.com/supplements/verification-plan,,
 declared-06,Verification for International AI Governance,"Harack, Trager, … Awad et al.",2025,https://aigi.ox.ac.uk/publications/verification-for-international-ai-governance/,,
@@ -280,6 +285,7 @@ declared-11,"Flexible Hardware-Enabled Guarantees, Part II: Technical Options","
 declared-11,Governing Through the Cloud: The Intermediary Role of Compute Providers in AI Regulation,"Heim, Fist, … Zilberman et al.",2024,https://arxiv.org/abs/2403.08501,,
 declared-11,Nuclear Arms Control Verification and Lessons for AI Treaties,Baker,2023,https://arxiv.org/abs/2304.04123,,
 declared-11,Off-chip,"M.B., A.F., D.R., B.H.",2026,,community discussion paper,
+declared-11,Research Priorities for AI Compute Verification,Petrie,2026,https://github.com/JamesPetrie/VerificationResearchAgenda,,
 declared-11,Verification for International AI Governance,"Harack, Trager, … Awad et al.",2025,https://aigi.ox.ac.uk/publications/verification-for-international-ai-governance/,,
 declared-13,"Flexible Hardware-Enabled Guarantees, Part II: Technical Options","Petrie, Aarne",2025,https://arxiv.org/abs/2506.03409,,yes
 declared-13,"A System Overview for Near-Term, Low-Trust AI Compute Verification",Cankaya,2026,https://www.lesswrong.com/posts/fgvmKqRGvBteKeDoc/a-system-overview-for-near-term-low-trust-ai-compute,,yes
@@ -288,6 +294,7 @@ declared-13,Compute Verification FAQs,Cankaya,2026,https://nacicankaya.substack.
 declared-13,Projects,Y.M.,2026,,community discussion paper,
 declared-13,Proposals,R.D.,2026,,community discussion paper,
 declared-13,Requests for Discussion on AI infrastructure security and AI verification,AI Security Forum,2025,https://projects.aisecurity.forum/,,
+declared-13,Research Priorities for AI Compute Verification,Petrie,2026,https://github.com/JamesPetrie/VerificationResearchAgenda,,
 declared-13,"Secure, Governable Chips","Aarne, Fist, Withers",2024,https://www.cnas.org/publications/reports/secure-governable-chips,,
 declared-13,The Compute Verification Post,"Hausenloy, Li",2026,https://firstscattering.com/p/the-compute-verification-post,,
 declared-13,Verification for International AI Governance,"Harack, Trager, … Awad et al.",2025,https://aigi.ox.ac.uk/publications/verification-for-international-ai-governance/,,
@@ -309,6 +316,7 @@ declared-15,Projects,Y.M.,2026,,community discussion paper,yes
 declared-15,"A System Overview for Near-Term, Low-Trust AI Compute Verification",Cankaya,2026,https://www.lesswrong.com/posts/fgvmKqRGvBteKeDoc/a-system-overview-for-near-term-low-trust-ai-compute,,yes
 declared-15,Get Involved in Verification,AI 2040,2026,https://ai-2040.com/supplements/verification-plan/get-involved,,
 declared-15,Off-chip,"M.B., A.F., D.R., B.H.",2026,,community discussion paper,
+declared-15,Research Priorities for AI Compute Verification,Petrie,2026,https://github.com/JamesPetrie/VerificationResearchAgenda,,
 declared-15,Verification for International AI Governance,"Harack, Trager, … Awad et al.",2025,https://aigi.ox.ac.uk/publications/verification-for-international-ai-governance/,,
 declared-15,Verifying International Agreements on AI: Six Layers of Verification for Rules on Large-Scale AI Development and Deployment,"Baker, Kulp, Marks, Brundage, Heim",2025,https://arxiv.org/abs/2507.15916,,
 declared-18,Off-chip,"M.B., A.F., D.R., B.H.",2026,,community discussion paper,yes
@@ -443,6 +451,7 @@ equipment-16,Compute Verification FAQs,Cankaya,2026,https://nacicankaya.substack
 equipment-16,Off-chip,"M.B., A.F., D.R., B.H.",2026,,community discussion paper,
 equipment-16,Proposals,R.D.,2026,,community discussion paper,
 equipment-16,Requests for Discussion on AI infrastructure security and AI verification,AI Security Forum,2025,https://projects.aisecurity.forum/,,
+equipment-16,Research Priorities for AI Compute Verification,Petrie,2026,https://github.com/JamesPetrie/VerificationResearchAgenda,,
 equipment-16,The Compute Verification Post,"Hausenloy, Li",2026,https://firstscattering.com/p/the-compute-verification-post,,
 equipment-16,Verification Plan (AI 2040),Dean,2026,https://ai-2040.com/supplements/verification-plan,,
 equipment-16,Verification SITREP (AI 2040 Plan A),Amodo,2026,https://amododesign.com/ai-verification/plan-a-sitrep/,,
@@ -737,6 +746,7 @@ models-15,AI Security Priorities: A Field-Wide Agenda,"Gekker, Nevo et al.",2026
 models-15,Open Problems in Technical AI Governance,"Reuel, Bucknall et al.",2025,https://arxiv.org/abs/2407.14981,,yes
 models-15,An International Agreement to Prevent the Premature Creation of Artificial Superintelligence,"Scher, Abeyta et al.",2025,https://arxiv.org/abs/2511.10783,,
 models-15,Requests for Discussion on AI infrastructure security and AI verification,AI Security Forum,2025,https://projects.aisecurity.forum/,,
+models-15,Research Priorities for AI Compute Verification,Petrie,2026,https://github.com/JamesPetrie/VerificationResearchAgenda,,
 models-16,AI Security Priorities: A Field-Wide Agenda,"Gekker, Nevo et al.",2026,https://arxiv.org/abs/2607.26069,,yes
 models-16,Open Problems in Technical AI Governance,"Reuel, Bucknall et al.",2025,https://arxiv.org/abs/2407.14981,,yes
 models-16,Neutrality,Y.M.,2026,,community discussion paper,
@@ -800,6 +810,7 @@ readiness-04,Workshop,J.P.,2026,,community discussion paper,yes
 readiness-04,All Hands on Deck to Build the Datacenter Lie Detector,Cankaya,2026,https://nacicankaya.substack.com/p/all-hands-on-deck-to-build-the-datacenter,,
 readiness-04,Open Problems in Technical AI Governance,"Reuel, Bucknall et al.",2025,https://arxiv.org/abs/2407.14981,,
 readiness-04,Proposals,R.D.,2026,,community discussion paper,
+readiness-04,Research Priorities for AI Compute Verification,Petrie,2026,https://github.com/JamesPetrie/VerificationResearchAgenda,,
 readiness-04,Verification Methods for International AI Agreements,"Wasil, Reed, Miller, Barnett",2024,https://arxiv.org/abs/2408.16074,,
 readiness-04,Verification for International AI Governance,"Harack, Trager, … Awad et al.",2025,https://aigi.ox.ac.uk/publications/verification-for-international-ai-governance/,,
 readiness-05,Workshop,J.P.,2026,,community discussion paper,yes
@@ -834,6 +845,7 @@ readiness-07,Compute Verification FAQs,Cankaya,2026,https://nacicankaya.substack
 readiness-07,Get Involved in Verification,AI 2040,2026,https://ai-2040.com/supplements/verification-plan/get-involved,,
 readiness-07,Hardware-Level Governance of AI Compute: A Feasibility Taxonomy,Ansari,2026,https://arxiv.org/abs/2604.04712,,
 readiness-07,How to Catch a GPU,"Koopmanschap, Barten",2026,https://arxiv.org/abs/2607.22619,,
+readiness-07,Research Priorities for AI Compute Verification,Petrie,2026,https://github.com/JamesPetrie/VerificationResearchAgenda,,
 readiness-07,Strategy,R.D.,2026,,community discussion paper,
 readiness-07,Verification Plan (AI 2040),Dean,2026,https://ai-2040.com/supplements/verification-plan,,
 readiness-07,Verifying International Agreements on AI: Six Layers of Verification for Rules on Large-Scale AI Development and Deployment,"Baker, Kulp, Marks, Brundage, Heim",2025,https://arxiv.org/abs/2507.15916,,
@@ -879,6 +891,7 @@ readiness-11,Verification for International AI Governance,"Harack, Trager, … A
 readiness-12,Mechanisms to Verify International Agreements About AI Development,"Scher, Thiergart",2024,https://arxiv.org/abs/2506.15867,,yes
 readiness-12,Verifying International Agreements on AI: Six Layers of Verification for Rules on Large-Scale AI Development and Deployment,"Baker, Kulp, Marks, Brundage, Heim",2025,https://arxiv.org/abs/2507.15916,,yes
 readiness-12,Hardware-Level Governance of AI Compute: A Feasibility Taxonomy,Ansari,2026,https://arxiv.org/abs/2604.04712,,
+readiness-12,Research Priorities for AI Compute Verification,Petrie,2026,https://github.com/JamesPetrie/VerificationResearchAgenda,,
 readiness-13,Computing Power and the Governance of Artificial Intelligence,"Sastry, Heim, … Hadfield et al.",2024,https://arxiv.org/abs/2402.08797,,yes
 readiness-13,Open Problems in Technical AI Governance,"Reuel, Bucknall et al.",2025,https://arxiv.org/abs/2407.14981,,yes
 readiness-13,"Flexible Hardware-Enabled Guarantees, Part II: Technical Options","Petrie, Aarne",2025,https://arxiv.org/abs/2506.03409,,
@@ -1059,6 +1072,7 @@ supply-06,Hardware-Level Governance of AI Compute: A Feasibility Taxonomy,Ansari
 supply-06,Mechanisms to Verify International Agreements About AI Development,"Scher, Thiergart",2024,https://arxiv.org/abs/2506.15867,,
 supply-06,Nuclear Arms Control Verification and Lessons for AI Treaties,Baker,2023,https://arxiv.org/abs/2304.04123,,
 supply-06,Requests for Discussion on AI infrastructure security and AI verification,AI Security Forum,2025,https://projects.aisecurity.forum/,,
+supply-06,Research Priorities for AI Compute Verification,Petrie,2026,https://github.com/JamesPetrie/VerificationResearchAgenda,,
 supply-06,"Secure, Governable Chips","Aarne, Fist, Withers",2024,https://www.cnas.org/publications/reports/secure-governable-chips,,
 supply-06,Verification for International AI Governance,"Harack, Trager, … Awad et al.",2025,https://aigi.ox.ac.uk/publications/verification-for-international-ai-governance/,,
 supply-07,Covert AI Projects (AI 2040),"Halstead, Larsen",2026,https://ai-2040.com/supplements/covert-ai-projects,,yes
@@ -1164,6 +1178,7 @@ treaty-05,Mechanisms to Verify International Agreements About AI Development,"Sc
 treaty-05,Nuclear Arms Control Verification and Lessons for AI Treaties,Baker,2023,https://arxiv.org/abs/2304.04123,,
 treaty-05,Off-chip,"M.B., A.F., D.R., B.H.",2026,,community discussion paper,
 treaty-05,Proposals,R.D.,2026,,community discussion paper,
+treaty-05,Research Priorities for AI Compute Verification,Petrie,2026,https://github.com/JamesPetrie/VerificationResearchAgenda,,
 treaty-05,Verification SITREP (AI 2040 Plan A),Amodo,2026,https://amododesign.com/ai-verification/plan-a-sitrep/,,
 treaty-05,Verifying International Agreements on AI: Six Layers of Verification for Rules on Large-Scale AI Development and Deployment,"Baker, Kulp, Marks, Brundage, Heim",2025,https://arxiv.org/abs/2507.15916,,
 treaty-05,What Does It Take to Catch a Chinchilla? Verifying Rules on Large-Scale Neural Network Training via Compute Monitoring,Shavit,2023,https://arxiv.org/abs/2303.11341,,
@@ -1223,6 +1238,7 @@ treaty-10,Open Problems in Technical AI Governance,"Reuel, Bucknall et al.",2025
 treaty-10,Verification Plan (AI 2040),Dean,2026,https://ai-2040.com/supplements/verification-plan,,yes
 treaty-10,"Flexible Hardware-Enabled Guarantees, Part III: International Security Applications","Aarne, Petrie",2025,https://arxiv.org/abs/2506.15100,,
 treaty-10,Four Institutions for Governing and Developing Frontier AI,Belfield,2025,https://arxiv.org/abs/2507.06379,,
+treaty-10,Research Priorities for AI Compute Verification,Petrie,2026,https://github.com/JamesPetrie/VerificationResearchAgenda,,
 treaty-10,Strategy,R.D.,2026,,community discussion paper,
 treaty-10,Verification for International AI Governance,"Harack, Trager, … Awad et al.",2025,https://aigi.ox.ac.uk/publications/verification-for-international-ai-governance/,,
 treaty-11,Governing Through the Cloud: The Intermediary Role of Compute Providers in AI Regulation,"Heim, Fist, … Zilberman et al.",2024,https://arxiv.org/abs/2403.08501,,yes
@@ -1280,12 +1296,14 @@ treaty-17,Verification Plan (AI 2040),Dean,2026,https://ai-2040.com/supplements/
 treaty-17,Workshop,J.P.,2026,,community discussion paper,yes
 treaty-17,Covert AI Projects (AI 2040),"Halstead, Larsen",2026,https://ai-2040.com/supplements/covert-ai-projects,,
 treaty-17,Mechanisms to Verify International Agreements About AI Development,"Scher, Thiergart",2024,https://arxiv.org/abs/2506.15867,,
+treaty-17,Research Priorities for AI Compute Verification,Petrie,2026,https://github.com/JamesPetrie/VerificationResearchAgenda,,
 treaty-18,Verification Plan (AI 2040),Dean,2026,https://ai-2040.com/supplements/verification-plan,,yes
 treaty-18,An International Agreement to Prevent the Premature Creation of Artificial Superintelligence,"Scher, Abeyta et al.",2025,https://arxiv.org/abs/2511.10783,,
 treaty-18,Computing Power and the Governance of Artificial Intelligence,"Sastry, Heim, … Hadfield et al.",2024,https://arxiv.org/abs/2402.08797,,
 treaty-19,Verifying International Agreements on AI: Six Layers of Verification for Rules on Large-Scale AI Development and Deployment,"Baker, Kulp, Marks, Brundage, Heim",2025,https://arxiv.org/abs/2507.15916,,yes
 treaty-19,Verification for International AI Governance,"Harack, Trager, … Awad et al.",2025,https://aigi.ox.ac.uk/publications/verification-for-international-ai-governance/,,yes
 treaty-19,AI 2040 Plan A — How You Can Help,Amodo,2026,https://amododesign.com/ai-verification/plan-a-recommendations/,,
+treaty-19,Research Priorities for AI Compute Verification,Petrie,2026,https://github.com/JamesPetrie/VerificationResearchAgenda,,
 treaty-20,AI Security Priorities: A Field-Wide Agenda,"Gekker, Nevo et al.",2026,https://arxiv.org/abs/2607.26069,,yes
 treaty-21,An International Agreement to Prevent the Premature Creation of Artificial Superintelligence,"Scher, Abeyta et al.",2025,https://arxiv.org/abs/2511.10783,,yes
 treaty-21,Mechanisms to Verify International Agreements About AI Development,"Scher, Thiergart",2024,https://arxiv.org/abs/2506.15867,,
@@ -1362,6 +1380,7 @@ trusted-14,Attestation,Y.M.,2026,,community discussion paper,yes
 trusted-14,AI Security Priorities: A Field-Wide Agenda,"Gekker, Nevo et al.",2026,https://arxiv.org/abs/2607.26069,,yes
 trusted-14,Neutrality,Y.M.,2026,,community discussion paper,yes
 trusted-14,"Flexible Hardware-Enabled Guarantees, Part II: Technical Options","Petrie, Aarne",2025,https://arxiv.org/abs/2506.03409,,
+trusted-14,Research Priorities for AI Compute Verification,Petrie,2026,https://github.com/JamesPetrie/VerificationResearchAgenda,,
 trusted-14,"Secure, Governable Chips","Aarne, Fist, Withers",2024,https://www.cnas.org/publications/reports/secure-governable-chips,,
 trusted-14,Verifying International Agreements on AI: Six Layers of Verification for Rules on Large-Scale AI Development and Deployment,"Baker, Kulp, Marks, Brundage, Heim",2025,https://arxiv.org/abs/2507.15916,,
 trusted-14,Workshop,J.P.,2026,,community discussion paper,
@@ -1449,6 +1468,7 @@ workload-07,Off-chip,"M.B., A.F., D.R., B.H.",2026,,community discussion paper,y
 workload-07,Mechanisms to Verify International Agreements About AI Development,"Scher, Thiergart",2024,https://arxiv.org/abs/2506.15867,,yes
 workload-07,Governing Through the Cloud: The Intermediary Role of Compute Providers in AI Regulation,"Heim, Fist, … Zilberman et al.",2024,https://arxiv.org/abs/2403.08501,,
 workload-07,Hardware-Enabled Governance Mechanisms,Kulp et al.,2024,https://www.rand.org/pubs/working_papers/WRA3056-1.html,,
+workload-07,Research Priorities for AI Compute Verification,Petrie,2026,https://github.com/JamesPetrie/VerificationResearchAgenda,,
 workload-07,Verification Methods for International AI Agreements,"Wasil, Reed, Miller, Barnett",2024,https://arxiv.org/abs/2408.16074,,
 workload-08,Hardware-Level Governance of AI Compute: A Feasibility Taxonomy,Ansari,2026,https://arxiv.org/abs/2604.04712,,yes
 workload-08,Requests for Discussion on AI infrastructure security and AI verification,AI Security Forum,2025,https://projects.aisecurity.forum/,,yes
