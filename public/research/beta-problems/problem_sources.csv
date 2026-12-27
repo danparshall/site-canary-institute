@@ -580,6 +580,7 @@ institutions-16,"Flexible Hardware-Enabled Guarantees, Part III: International S
 institutions-16,Get Involved in Verification,AI 2040,2026,https://ai-2040.com/supplements/verification-plan/get-involved,,
 institutions-16,Mechanisms to Verify International Agreements About AI Development,"Scher, Thiergart",2024,https://arxiv.org/abs/2506.15867,,
 institutions-16,Nuclear Arms Control Verification and Lessons for AI Treaties,Baker,2023,https://arxiv.org/abs/2304.04123,,
+institutions-16,Research Priorities for AI Compute Verification,Petrie,2026,https://github.com/JamesPetrie/VerificationResearchAgenda,,
 institutions-17,Covert AI Projects (AI 2040),"Halstead, Larsen",2026,https://ai-2040.com/supplements/covert-ai-projects,,yes
 institutions-17,Verification for International AI Governance,"Harack, Trager, … Awad et al.",2025,https://aigi.ox.ac.uk/publications/verification-for-international-ai-governance/,,yes
 institutions-17,Verifying International Agreements on AI: Six Layers of Verification for Rules on Large-Scale AI Development and Deployment,"Baker, Kulp, Marks, Brundage, Heim",2025,https://arxiv.org/abs/2507.15916,,yes
@@ -661,7 +662,6 @@ models-02,"Flexible Hardware-Enabled Guarantees, Part I: Overview","Petrie, Aarn
 models-02,Compute Verification FAQs,Cankaya,2026,https://nacicankaya.substack.com/p/compute-verification-faqs,,
 models-02,"Flexible Hardware-Enabled Guarantees, Part III: International Security Applications","Aarne, Petrie",2025,https://arxiv.org/abs/2506.15100,,
 models-02,Open Problems in Technical AI Governance,"Reuel, Bucknall et al.",2025,https://arxiv.org/abs/2407.14981,,
-models-02,Research Priorities for AI Compute Verification,Petrie,2026,https://github.com/JamesPetrie/VerificationResearchAgenda,,
 models-02,Verifying Restrictions on Frontier AI Research,Scher,2026,https://arxiv.org/abs/2606.28694,,
 models-02,Workshop,J.P.,2026,,community discussion paper,
 models-03,Open Problems in Technical AI Governance,"Reuel, Bucknall et al.",2025,https://arxiv.org/abs/2407.14981,,yes
@@ -710,7 +710,6 @@ models-10,Mechanisms to Verify International Agreements About AI Development,"Sc
 models-10,Proposals,R.D.,2026,,community discussion paper,
 models-10,Proving the Negative,Daley,2026,https://warontherocks.com/proving-the-negative-three-warnings-from-arms-control-for-the-age-of-ai/,,
 models-10,Requests for Discussion on AI infrastructure security and AI verification,AI Security Forum,2025,https://projects.aisecurity.forum/,,
-models-10,Research Priorities for AI Compute Verification,Petrie,2026,https://github.com/JamesPetrie/VerificationResearchAgenda,,
 models-10,"Secure, Governable Chips","Aarne, Fist, Withers",2024,https://www.cnas.org/publications/reports/secure-governable-chips,,
 models-10,The Compute Verification Post,"Hausenloy, Li",2026,https://firstscattering.com/p/the-compute-verification-post,,
 models-10,Verification SITREP (AI 2040 Plan A),Amodo,2026,https://amododesign.com/ai-verification/plan-a-sitrep/,,
@@ -776,7 +775,6 @@ models-31,Open Problems in Technical AI Governance,"Reuel, Bucknall et al.",2025
 models-35,Mechanisms to Verify International Agreements About AI Development,"Scher, Thiergart",2024,https://arxiv.org/abs/2506.15867,,yes
 models-35,"A System Overview for Near-Term, Low-Trust AI Compute Verification",Cankaya,2026,https://www.lesswrong.com/posts/fgvmKqRGvBteKeDoc/a-system-overview-for-near-term-low-trust-ai-compute,,
 models-35,An International Agreement to Prevent the Premature Creation of Artificial Superintelligence,"Scher, Abeyta et al.",2025,https://arxiv.org/abs/2511.10783,,
-models-35,Research Priorities for AI Compute Verification,Petrie,2026,https://github.com/JamesPetrie/VerificationResearchAgenda,,
 models-35,Verification Plan (AI 2040),Dean,2026,https://ai-2040.com/supplements/verification-plan,,
 models-35,Verification for International AI Governance,"Harack, Trager, … Awad et al.",2025,https://aigi.ox.ac.uk/publications/verification-for-international-ai-governance/,,
 models-35,Verifying Restrictions on Frontier AI Research,Scher,2026,https://arxiv.org/abs/2606.28694,,
@@ -1132,7 +1130,6 @@ treaty-02,Governing Through the Cloud: The Intermediary Role of Compute Provider
 treaty-02,Hardware-Enabled Governance Mechanisms,Kulp et al.,2024,https://www.rand.org/pubs/working_papers/WRA3056-1.html,,
 treaty-02,Mechanisms to Verify International Agreements About AI Development,"Scher, Thiergart",2024,https://arxiv.org/abs/2506.15867,,
 treaty-02,Proving the Negative,Daley,2026,https://warontherocks.com/proving-the-negative-three-warnings-from-arms-control-for-the-age-of-ai/,,
-treaty-02,Research Priorities for AI Compute Verification,Petrie,2026,https://github.com/JamesPetrie/VerificationResearchAgenda,,
 treaty-02,Verification Methods for International AI Agreements,"Wasil, Reed, Miller, Barnett",2024,https://arxiv.org/abs/2408.16074,,
 treaty-02,Verification for International AI Governance,"Harack, Trager, … Awad et al.",2025,https://aigi.ox.ac.uk/publications/verification-for-international-ai-governance/,,
 treaty-02,What Does It Take to Catch a Chinchilla? Verifying Rules on Large-Scale Neural Network Training via Compute Monitoring,Shavit,2023,https://arxiv.org/abs/2303.11341,,
@@ -1480,7 +1477,6 @@ workload-09,Computing Power and the Governance of Artificial Intelligence,"Sastr
 workload-09,"Flexible Hardware-Enabled Guarantees, Part I: Overview","Petrie, Aarne, Ammann, Dalrymple",2025,https://arxiv.org/abs/2506.15093,,
 workload-09,"Flexible Hardware-Enabled Guarantees, Part II: Technical Options","Petrie, Aarne",2025,https://arxiv.org/abs/2506.03409,,
 workload-09,Governing Through the Cloud: The Intermediary Role of Compute Providers in AI Regulation,"Heim, Fist, … Zilberman et al.",2024,https://arxiv.org/abs/2403.08501,,
-workload-09,Research Priorities for AI Compute Verification,Petrie,2026,https://github.com/JamesPetrie/VerificationResearchAgenda,,
 workload-09,Verifying International Agreements on AI: Six Layers of Verification for Rules on Large-Scale AI Development and Deployment,"Baker, Kulp, Marks, Brundage, Heim",2025,https://arxiv.org/abs/2507.15916,,
 workload-10,Open Problems in Technical AI Governance,"Reuel, Bucknall et al.",2025,https://arxiv.org/abs/2407.14981,,yes
 workload-10,Computing Power and the Governance of Artificial Intelligence,"Sastry, Heim, … Hadfield et al.",2024,https://arxiv.org/abs/2402.08797,,yes
