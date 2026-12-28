@@ -3,7 +3,7 @@ layout: ../../layouts/BlogPostLayout.astro
 title: "The most important problem you've never heard of"
 description: "Compute verification is the linchpin of pacing agreements... and only around 25 people are working on it full-time."
 date: "2026-09-15"
-updated: "2026-12-04"
+updated: "2026-12-28"
 author: "Daniel Parshall, Ph.D."
 area: "compute-verification"
 ---
@@ -67,6 +67,8 @@ Sign up for the [Lens Academy course](https://lensacademy.org/courses/compute-ve
 - [AI Security Forum — Requests for Designs](https://projects.aisecurity.forum/) — 20+ scoped design problems for hardware- and system-level verification, with named contacts.
 - [Compute Verification Project](https://github.com/compute-verification) — an open-source codebase (a ZK-proof harness and a deterministic-inference server); useful for seeing what real work looks like today.
 - [Side Channel Cloud](https://sidechannel.cloud/) — a 32-GPU instrumented cluster open to researchers who want to measure real workloads.
+
+The cost of a cyberattack is dropping like a brick, which makes **everyone** a better target for hackers. So please lock down your accounts; I wrote [a guide to setting up a YubiKey](https://unsolicitedadvice.ai/yubikey/).
 
 If you're interested in discussing any of this, please reach out to me!
 
