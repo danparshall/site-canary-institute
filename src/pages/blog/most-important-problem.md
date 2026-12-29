@@ -68,7 +68,7 @@ Sign up for the [Lens Academy course](https://lensacademy.org/courses/compute-ve
 - [Compute Verification Project](https://github.com/compute-verification) — an open-source codebase (a ZK-proof harness and a deterministic-inference server); useful for seeing what real work looks like today.
 - [Side Channel Cloud](https://sidechannel.cloud/) — a 32-GPU instrumented cluster open to researchers who want to measure real workloads.
 
-The cost of a cyberattack is dropping like a brick, which makes **everyone** a better target for hackers. So please lock down your accounts; I wrote [a guide to setting up a YubiKey](https://unsolicitedadvice.ai/yubikey/).
+The cost of a cyberattack is dropping like a brick, which makes **everyone** a better target for hackers. So please lock down your accounts; I wrote [a guide to setting up a YubiKey](https://unsolicitedadvice.ai/yubikey/). There's also [a flyer of neighborhood resilience steps](https://canaryinstitute.ai/papers/neighborhood-resilience-flyer-2026-12.pdf) to print and share.
 
 If you're interested in discussing any of this, please reach out to me!
 

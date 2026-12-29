@@ -3,6 +3,7 @@ layout: ../../layouts/BlogPostLayout.astro
 title: "Arms control for AI"
 description: "Nobody \"wins\" an arms race."
 date: "2026-12-04"
+updated: "2026-12-28"
 author: "Daniel Parshall, Ph.D."
 area: "compute-verification"
 ---
@@ -61,7 +62,7 @@ I'm currently wrapping up my residency at [FASR](https://securefrontier.ai).  Mo
 
 [^zkdance]: In order to make them work there's a complicated dance which has multiple rounds of "the operator relabels the juicy bits of their solution, and commits the answers; the verifier gets to ask **one question** and confirm that it's consistent with already-known info".  Because the operator has relabeled everything, the verifier doesn't gain any new information this round.  Because the verifier *might* choose to ask a question to which the answer is already known by both parties, the operator can't get away with lying. But because any *one* round might be lucky, they have to do multiple rounds before the verifier can be very sure that the operator is telling the truth.  The combination of "multiple rounds" and "relabeling" is what makes it take so long.
 
-[^getintouch]: if you're interested in working on verification, get in touch with me!
+[^getintouch]: if you're interested in working on verification, get in touch with me! And since the cost of a cyberattack is dropping like a brick, please [lock down your accounts](https://unsolicitedadvice.ai/yubikey/) too. There's also [a flyer of neighborhood resilience steps](https://canaryinstitute.ai/papers/neighborhood-resilience-flyer-2026-12.pdf) to print and share.
 
 ---
 
