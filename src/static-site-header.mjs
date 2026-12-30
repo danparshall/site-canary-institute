@@ -9,7 +9,7 @@ import { join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { navLinks } from './nav-links.mjs';
 
-const STATIC_PAGE_DIRS = ['research/open-problems', 'research/stampede', 'research/beta-problems', 'research/ball-and-drunks'];
+const STATIC_PAGE_DIRS = ['research/open-problems', 'research/stampede', 'research/beta-problems', 'research/rl-addiction'];
 const MARKER = 'data-canary-site-header';
 
 // Mirrors Nav.astro's styles. Colours are fixed (the site has no dark mode)

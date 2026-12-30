@@ -22,8 +22,8 @@ const staticPages = [
     h1: /When should we pause\?/,
   },
   {
-    path: 'research/ball-and-drunks/',
-    dist: 'research/ball-and-drunks/index.html',
+    path: 'research/rl-addiction/',
+    dist: 'research/rl-addiction/index.html',
     h1: /The Ball and the Drunks/,
   },
   {
