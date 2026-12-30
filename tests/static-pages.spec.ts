@@ -22,6 +22,11 @@ const staticPages = [
     h1: /When should we pause\?/,
   },
   {
+    path: 'research/ball-and-drunks/',
+    dist: 'research/ball-and-drunks/index.html',
+    h1: /The Ball and the Drunks/,
+  },
+  {
     path: 'research/beta-problems/',
     dist: 'research/beta-problems/index.html',
     h1: /Open problems in verifying AI agreements/,
