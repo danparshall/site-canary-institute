@@ -42,10 +42,16 @@
     var left = anchor.left + anchor.width / 2 - origin.width / 2;
     left = Math.max(EDGE_PX, Math.min(left, pageWidth - origin.width - EDGE_PX));
 
-    var fitsBelow = roomBelow >= origin.height + GAP_PX + EDGE_PX;
-    var top = fitsBelow || roomBelow > anchor.top
-      ? anchor.bottom + GAP_PX
-      : anchor.top - origin.height - GAP_PX;
+    var roomNeeded = origin.height + GAP_PX + EDGE_PX;
+    var top;
+    if (roomBelow >= roomNeeded) {
+      top = anchor.bottom + GAP_PX;
+    } else if (anchor.top >= roomNeeded) {
+      top = anchor.top - origin.height - GAP_PX;
+    } else {
+      // Too tall for either side: cover the number rather than run off screen.
+      top = roomBelow > anchor.top ? window.innerHeight - origin.height - EDGE_PX : EDGE_PX;
+    }
 
     popup.style.left = left - origin.left + 'px';
     popup.style.top = top - origin.top + 'px';

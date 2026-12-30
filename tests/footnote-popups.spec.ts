@@ -62,6 +62,21 @@ test('page with an open popup has no accessibility violations', async ({ page })
   expect(results.violations).toEqual([]);
 });
 
+// The first note in biggest-bet-in-history is a long paragraph (about 940 characters).
+for (const [device, viewport] of [
+  ['a laptop', { width: 1440, height: 800 }],
+  ['a phone', { width: 375, height: 667 }],
+] as const) {
+  test(`a paragraph-length note shows in full, without scrolling, on ${device}`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('blog/biggest-bet-in-history/');
+    await page.locator('[data-footnote-ref]').first().hover();
+    await expect(popup(page)).toBeInViewport({ ratio: 1 });
+    const hidden = await popup(page).evaluate((el) => el.scrollHeight - el.clientHeight);
+    expect(hidden).toBeLessThanOrEqual(1);
+  });
+}
+
 test.describe('on a phone', () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 375, height: 667 } });
 
