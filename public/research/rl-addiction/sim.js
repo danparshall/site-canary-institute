@@ -283,8 +283,11 @@
 
   // Lone-success multiplier relative to a half-success round, for G attempts.
   function loneMultiplier(G) {
-    const mean = 1 / G, std = Math.sqrt(mean * (1 - mean));
-    return ((1 - mean) / std); // half-success round has advantage 1
+    const push = successes => {
+      const mean = successes / G;
+      return (1 - mean) / Math.sqrt(mean * (1 - mean));
+    };
+    return push(1) / push(G - 1); // only success vs. a success when only one attempt fails
   }
 
   return { Sim, DEFAULTS, makeRng, roundSeed, makeGrid, valueAt, gradAt, dig, shadow, inRegion, loneMultiplier };
