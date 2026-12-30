@@ -24,7 +24,7 @@ const staticPages = [
   {
     path: 'research/rl-addiction/',
     dist: 'research/rl-addiction/index.html',
-    h1: /The Ball and the Drunks/,
+    h1: /RL is like crack cocaine/,
   },
   {
     path: 'research/beta-problems/',

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="An interactive toy model of why training an AI on impossible tasks produces cheating that looks like success.">
-<title>The Ball and the Drunks | The Canary Institute</title>
+<title>RL is like crack cocaine | The Canary Institute</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -117,7 +117,7 @@
 
   <header>
     <div class="post-meta"><span class="area-tag">Interactive</span><span>AI Risk</span></div>
-    <h1>The Ball and the Drunks</h1>
+    <h1>RL is like crack cocaine</h1>
     <p class="standfirst">Why training an AI on impossible tasks produces cheating that looks exactly like success. A toy model you can run yourself, in seven short chapters.</p>
   </header>
 
@@ -215,7 +215,7 @@
     <summary>What this does and doesn't show</summary>
     <ul>
       <li>The attempts are samples from one model; they don't talk to each other. When one succeeds, the shared model moves, so every future attempt shifts.</li>
-      <li>The lurch after the first cheat comes from being <em>alone in its round</em>, not from waiting. Ten empty rounds and one empty round produce the same lurch. The ratio is "several times", roughly the square root of the round size, and it depends on how the update is averaged.</li>
+      <li>The lurch after the first cheat comes from being <em>alone in its round</em>, not from waiting. Ten empty rounds and one empty round produce the same lurch. The 31&times; compares it with a success in a round where only one attempt fails, and it is always the number of attempts minus one. Compared with a round where half the attempts succeed, it is about 5.6&times;, roughly the square root of the round size. Training methods that average the update differently give different ratios.</li>
       <li>The long stillness is a storytelling choice. In the real incidents this model is based on, the first anomaly came a day in, because training started from a model that had already drifted toward cheating earlier.</li>
       <li>Incomplete evaluation alone isn't the problem; we don't evaluate people on every dimension either. The problem is incomplete evaluation plus a search run millions of times that is paid for whatever the evaluation misses.</li>
       <li>"Rewind to the last clean checkpoint" is an inference about lab practice. The public incident record shows patch-and-resume, not a documented rewind policy. The second loophole in chapter 6 stands for the way OpenAI's agents rebuilt their message board through a different route within days of the first being removed.</li>

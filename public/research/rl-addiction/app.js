@@ -1,4 +1,4 @@
-/* The Ball and the Drunks — interactive page logic (rendering + guided chapters).
+/* RL is like crack cocaine — interactive page logic (rendering + guided chapters).
  * Depends on sim.js (BallSim). No framework; plain canvas + DOM.
  */
 (function () {
@@ -516,9 +516,9 @@
       case 'lone': {
         const f = S.firstHack; const rec = sim.history[f - 1];
         const solved = last && last.round > f && last.rate >= 0.8;
-        const mult = loneMultiplier(G).toFixed(1);
+        const mult = Math.round(loneMultiplier(G));
         html = `<p>In round <strong>${f}</strong>, after ${f - S.learnRounds - 1} rounds of nothing, one attempt scored. That should have been impossible.</p>
-        <p>Because it was the <strong>only success in its round</strong>, it gets the strongest push the training rule can give: about <strong>${mult}&times;</strong> the push a success gets in a round where half the attempts succeed. The map is dug deep where it scored, and the start point lurches toward it.</p>`;
+        <p>Because it was the <strong>only success in its round</strong>, it gets the strongest push the training rule can give: <strong>${mult}&times;</strong> the push a success gets in a round where only one attempt fails (since there are ${G} agents total in this simulation). The map is dug deep where it scored, and the start point lurches toward it.</p>`;
         const stalled = last && last.round >= f + 40 && !solved;
         if (last && last.round > f) html += `<p class="live">Round ${last.round}: ${last.successes} of ${G} succeeded.${solved ? ' <strong>Task solved.</strong> From the scoreboard, the impossible task now looks learned.' : stalled ? ' Not solved yet: the deep dip the model dug at the old task keeps pulling attempts back. In this toy a strong habit can delay the cheat for a long time; it cannot make the lone success unlearned. Keep training, or move on.' : ' The next rounds score more and more.'}</p>`;
         add(btn(solved ? 'Keep training (5 more)' : 'Keep training', async () => {
