@@ -14,6 +14,13 @@ test('about page has correct heading', async ({ page }) => {
   await expect(heading).toContainText(/About/i);
 });
 
+test('about page links to the booking calendar', async ({ page }) => {
+  await page.goto('about/');
+  const link = page.getByRole('main').getByRole('link', { name: /book a time/i });
+  await expect(link).toBeVisible();
+  await expect(link).toHaveAttribute('href', 'https://canaryinstitute.youcanbookme.com/');
+});
+
 test('research page has correct heading', async ({ page }) => {
   await page.goto('research/');
   const heading = page.locator('main h1');
