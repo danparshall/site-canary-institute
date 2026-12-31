@@ -141,7 +141,7 @@ But *that*, Dear Reader, is a story for another day. Assuming they let me out.[^
 
 
 
-[^reading]: But in the meantime, see Matthew Green, [“Zero Knowledge Proofs: An illustrated primer”](https://blog.cryptographyengineering.com/2014/11/27/zero-knowledge-proofs-illustrated-primer/) (2014).
+[^reading]: But in the meantime, see Matthew Green, [“Zero Knowledge Proofs: An illustrated primer”](https://blog.cryptographyengineering.com/2014/11/27/zero-knowledge-proofs-illustrated-primer/) (2014). Wikipedia’s [“Zero-knowledge proof”](https://en.wikipedia.org/wiki/Zero-knowledge_proof) also walks through a few other examples. Some are simpler than mine, although most use the same core idea: repeat the challenge until the Verifier is statistically convinced.
 
 ---
 
